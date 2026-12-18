@@ -1,0 +1,305 @@
+{
+  "entities": {
+    "Order": {
+      "title": "Order",
+      "description": "Private customer order document containing contact and delivery PII, accessible only to the owning customer and Stand N° 18 admins.",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "description": "Unique tracking code in SD-XXXX-YYYY format.",
+          "minLength": 12,
+          "maxLength": 12,
+          "pattern": "^SD-[0-9]{4}-[A-Z0-9]{4}$"
+        },
+        "customerUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the customer who placed the order.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "buyerType": {
+          "type": "string",
+          "enum": ["local", "diaspora"],
+          "maxLength": 16
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "senderWhatsapp": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 32
+        },
+        "recipientName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "recipientPhone": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 32
+        },
+        "deliveryZone": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "addressDetails": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "giftNote": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["wave", "orange-money", "card", "cod"],
+          "maxLength": 20
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["awaiting_payment", "paid", "cod"],
+          "maxLength": 24
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "preparing", "delivering", "delivered", "cancelled"],
+          "maxLength": 20
+        },
+        "subtotalXof": {
+          "type": "number"
+        },
+        "shippingXof": {
+          "type": "number"
+        },
+        "totalXof": {
+          "type": "number"
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list of ordered line items (max 20)."
+        },
+        "proofPhotoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "adminNote": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderNumber",
+        "customerUid",
+        "buyerType",
+        "senderName",
+        "senderWhatsapp",
+        "recipientName",
+        "recipientPhone",
+        "deliveryZone",
+        "addressDetails",
+        "giftNote",
+        "paymentMethod",
+        "paymentStatus",
+        "status",
+        "subtotalXof",
+        "shippingXof",
+        "totalXof",
+        "items",
+        "proofPhotoUrl",
+        "adminNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderTracking": {
+      "title": "OrderTracking",
+      "description": "PII-free tracking record keyed by orderNumber for direct lookup by reference code.",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "minLength": 12,
+          "maxLength": 12,
+          "pattern": "^SD-[0-9]{4}-[A-Z0-9]{4}$"
+        },
+        "orderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "buyerType": {
+          "type": "string",
+          "enum": ["local", "diaspora"],
+          "maxLength": 16
+        },
+        "deliveryZone": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["wave", "orange-money", "card", "cod"],
+          "maxLength": 20
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["awaiting_payment", "paid", "cod"],
+          "maxLength": 24
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "preparing", "delivering", "delivered", "cancelled"],
+          "maxLength": 20
+        },
+        "itemCount": {
+          "type": "number"
+        },
+        "totalXof": {
+          "type": "number"
+        },
+        "proofPhotoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "statusNote": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderNumber",
+        "orderId",
+        "customerUid",
+        "buyerType",
+        "deliveryZone",
+        "paymentMethod",
+        "paymentStatus",
+        "status",
+        "itemCount",
+        "totalXof",
+        "proofPhotoUrl",
+        "statusNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProductCatalogOverride": {
+      "title": "ProductCatalogOverride",
+      "description": "Stand N° 18 morning availability and price overrides merged onto the storefront catalog.",
+      "type": "object",
+      "properties": {
+        "productId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "inStock": {
+          "type": "boolean"
+        },
+        "priceXofOverride": {
+          "type": "number"
+        },
+        "badgeOverride": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "productId",
+        "inStock",
+        "priceXofOverride",
+        "badgeOverride",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized Stand N° 18 staff member for order fulfillment and catalog management.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "stand_manager"],
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Private customer order documents with full contact/recipient details."
+    },
+    "/order_tracking/{trackingCode}": {
+      "schema": { "$ref": "#/entities/OrderTracking" },
+      "description": "PII-free live order tracking documents keyed by SD-XXXX-YYYY order number."
+    },
+    "/products_catalog/{productId}": {
+      "schema": { "$ref": "#/entities/ProductCatalogOverride" },
+      "description": "Publicly readable daily stock and price overrides controlled by Stand N° 18 admins."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "RBAC admin roster for Stand N° 18."
+    }
+  }
+}

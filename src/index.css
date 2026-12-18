@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Fontastique";
+  src: url("/fonts/fontastique.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-serif: "Fontastique", "Fraunces", Georgia, serif;
+  --font-display: "Fontastique", "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #FCFBF8;
+    color: #1C1917;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  h3 {
+    font-family: var(--font-sans);
+    text-wrap: balance;
+  }
+}
+
+@keyframes sandika-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sandika-view-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sandika-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes sandika-glow {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 0.92;
+  }
+}
+
+@keyframes sandika-drawer-in {
+  0% {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes sandika-modal-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes sandika-pop {
+  0% {
+    transform: scale(0.88);
+  }
+  55% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@layer utilities {
+  /* Fond principal du Hero : lumière dorée diffuse et ivoire apaisé */
+  .bg-sandika-hero {
+    background-color: #FCFBF8;
+    background-image:
+      radial-gradient(ellipse 64% 54% at 86% 18%, rgba(244, 169, 24, 0.13), transparent 66%),
+      radial-gradient(ellipse 52% 48% at 10% 84%, rgba(117, 178, 54, 0.10), transparent 66%);
+  }
+
+  /* Bandeau conseil menthe lumineux */
+  .bg-sandika-mint-bar {
+    background-color: #EDF4E7;
+    background-image: linear-gradient(105deg, #E8F2DF 0%, #F4F8EF 52%, #E7F1DE 100%);
+  }
+
+  /* Fond galerie du catalogue : albâtre épuré pour valoriser les photographies produits */
+  .bg-sandika-catalog {
+    background-color: #FFFFFF;
+    background-image: linear-gradient(180deg, #FCFBF8 0%, #FFFFFF 14%, #FFFFFF 86%, #F9FBF5 100%);
+  }
+
+  /* Fond section Diaspora : sauge douce et lumineuse */
+  .bg-sandika-teranga {
+    background-color: #EDF4E7;
+    background-image:
+      radial-gradient(ellipse 62% 48% at 50% 8%, rgba(244, 169, 24, 0.10), transparent 64%),
+      linear-gradient(180deg, #EBF3E3 0%, #F4F8EE 55%, #E8F1E0 100%);
+  }
+
+  /* Fond pied de page : parchemin chaud */
+  .bg-sandika-footer {
+    background-color: #FAF6ED;
+    background-image: linear-gradient(180deg, #FFFFFF 0%, #FBF8F0 35%, #F5EFE2 100%);
+  }
+
+  .animate-sandika-rise {
+    animation: sandika-rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-sandika-view {
+    animation: sandika-view-enter 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-sandika-glow {
+    animation: sandika-glow 8s ease-in-out infinite;
+  }
+
+  .animate-sandika-drawer {
+    animation: sandika-drawer-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-sandika-modal {
+    animation: sandika-modal-in 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-sandika-pop {
+    animation: sandika-pop 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

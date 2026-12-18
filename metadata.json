@@ -1,0 +1,6 @@
+{
+  "name": "Maison Bérenger",
+  "description": "Objets d'intérieur, luminaires sculpturaux, céramiques de Limoges et parfums d'intérieur façonnés en France.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

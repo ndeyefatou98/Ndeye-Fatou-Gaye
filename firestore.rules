@@ -1,0 +1,310 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core primitives
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidProductId(id) {
+      return id is string && id.size() >= 2 && id.size() <= 80 && id.matches('^[a-z0-9\\-]+$');
+    }
+
+    function isValidTrackingCode(code) {
+      return code is string && code.size() == 12 && code.matches('^SD-[0-9]{4}-[A-Z0-9]{4}$');
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'gaye74435@gmail.com'
+      );
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+        'orderNumber',
+        'customerUid',
+        'buyerType',
+        'senderName',
+        'senderWhatsapp',
+        'recipientName',
+        'recipientPhone',
+        'deliveryZone',
+        'addressDetails',
+        'giftNote',
+        'paymentMethod',
+        'paymentStatus',
+        'status',
+        'subtotalXof',
+        'shippingXof',
+        'totalXof',
+        'items',
+        'proofPhotoUrl',
+        'adminNote',
+        'createdAt',
+        'updatedAt'
+      ]) && data.keys().hasOnly([
+        'orderNumber',
+        'customerUid',
+        'buyerType',
+        'senderName',
+        'senderWhatsapp',
+        'recipientName',
+        'recipientPhone',
+        'deliveryZone',
+        'addressDetails',
+        'giftNote',
+        'paymentMethod',
+        'paymentStatus',
+        'status',
+        'subtotalXof',
+        'shippingXof',
+        'totalXof',
+        'items',
+        'proofPhotoUrl',
+        'adminNote',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      isValidTrackingCode(data.orderNumber) &&
+      isValidId(data.customerUid) &&
+      data.buyerType is string && data.buyerType.size() <= 16 && data.buyerType in ['local', 'diaspora'] &&
+      data.senderName is string && data.senderName.size() >= 2 && data.senderName.size() <= 80 &&
+      data.senderWhatsapp is string && data.senderWhatsapp.size() >= 6 && data.senderWhatsapp.size() <= 32 &&
+      data.recipientName is string && data.recipientName.size() >= 2 && data.recipientName.size() <= 80 &&
+      data.recipientPhone is string && data.recipientPhone.size() >= 6 && data.recipientPhone.size() <= 32 &&
+      data.deliveryZone is string && data.deliveryZone.size() >= 3 && data.deliveryZone.size() <= 120 &&
+      data.addressDetails is string && data.addressDetails.size() <= 240 &&
+      data.giftNote is string && data.giftNote.size() <= 300 &&
+      data.paymentMethod is string && data.paymentMethod.size() <= 20 && data.paymentMethod in ['wave', 'orange-money', 'card', 'cod'] &&
+      data.paymentStatus is string && data.paymentStatus.size() <= 24 && data.paymentStatus in ['awaiting_payment', 'paid', 'cod'] &&
+      data.status is string && data.status.size() <= 20 && data.status in ['pending', 'preparing', 'delivering', 'delivered', 'cancelled'] &&
+      data.subtotalXof is number && data.subtotalXof >= 0 && data.subtotalXof <= 10000000 &&
+      data.shippingXof is number && data.shippingXof >= 0 && data.shippingXof <= 100000 &&
+      data.totalXof is number && data.totalXof == (data.subtotalXof + data.shippingXof) &&
+      data.items is list && data.items.size() >= 1 && data.items.size() <= 20 && data.items[0] is map &&
+      data.proofPhotoUrl is string && data.proofPhotoUrl.size() <= 500 &&
+      (data.proofPhotoUrl == '' || data.proofPhotoUrl.matches('^https://.*')) &&
+      data.adminNote is string && data.adminNote.size() <= 300 &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidOrderTracking(data) {
+      return data.keys().hasAll([
+        'orderNumber',
+        'orderId',
+        'customerUid',
+        'buyerType',
+        'deliveryZone',
+        'paymentMethod',
+        'paymentStatus',
+        'status',
+        'itemCount',
+        'totalXof',
+        'proofPhotoUrl',
+        'statusNote',
+        'createdAt',
+        'updatedAt'
+      ]) && data.keys().hasOnly([
+        'orderNumber',
+        'orderId',
+        'customerUid',
+        'buyerType',
+        'deliveryZone',
+        'paymentMethod',
+        'paymentStatus',
+        'status',
+        'itemCount',
+        'totalXof',
+        'proofPhotoUrl',
+        'statusNote',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      isValidTrackingCode(data.orderNumber) &&
+      isValidId(data.orderId) &&
+      isValidId(data.customerUid) &&
+      data.buyerType is string && data.buyerType.size() <= 16 && data.buyerType in ['local', 'diaspora'] &&
+      data.deliveryZone is string && data.deliveryZone.size() >= 3 && data.deliveryZone.size() <= 120 &&
+      data.paymentMethod is string && data.paymentMethod.size() <= 20 && data.paymentMethod in ['wave', 'orange-money', 'card', 'cod'] &&
+      data.paymentStatus is string && data.paymentStatus.size() <= 24 && data.paymentStatus in ['awaiting_payment', 'paid', 'cod'] &&
+      data.status is string && data.status.size() <= 20 && data.status in ['pending', 'preparing', 'delivering', 'delivered', 'cancelled'] &&
+      data.itemCount is number && data.itemCount >= 1 && data.itemCount <= 200 &&
+      data.totalXof is number && data.totalXof >= 0 && data.totalXof <= 10000000 &&
+      data.proofPhotoUrl is string && data.proofPhotoUrl.size() <= 500 &&
+      (data.proofPhotoUrl == '' || data.proofPhotoUrl.matches('^https://.*')) &&
+      data.statusNote is string && data.statusNote.size() <= 240 &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidProductCatalogOverride(data) {
+      return data.keys().hasAll([
+        'productId',
+        'inStock',
+        'priceXofOverride',
+        'badgeOverride',
+        'updatedBy',
+        'updatedAt'
+      ]) && data.keys().hasOnly([
+        'productId',
+        'inStock',
+        'priceXofOverride',
+        'badgeOverride',
+        'updatedBy',
+        'updatedAt'
+      ]) &&
+      isValidProductId(data.productId) &&
+      data.inStock is bool &&
+      data.priceXofOverride is number && data.priceXofOverride >= 0 && data.priceXofOverride <= 1000000 &&
+      data.badgeOverride is string && data.badgeOverride.size() <= 40 &&
+      isValidId(data.updatedBy) &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['uid', 'email', 'role', 'createdAt']) &&
+      data.keys().hasOnly(['uid', 'email', 'role', 'createdAt']) &&
+      isValidId(data.uid) &&
+      data.email is string && data.email.size() >= 3 && data.email.size() <= 120 &&
+      data.role is string && data.role.size() <= 20 && data.role in ['admin', 'stand_manager'] &&
+      data.createdAt is timestamp;
+    }
+
+    // 1. Private Orders (PII isolated)
+    match /orders/{orderId} {
+      allow get: if isValidId(orderId) && (
+        isAdmin() ||
+        (isSignedIn() && existing().customerUid == request.auth.uid)
+      );
+      allow list: if isAdmin() || (isSignedIn() && existing().customerUid == request.auth.uid);
+      allow create: if isVerifiedUser() &&
+        isValidId(orderId) &&
+        isValidOrder(incoming()) &&
+        incoming().customerUid == request.auth.uid &&
+        incoming().status == 'pending' &&
+        incoming().paymentStatus in ['awaiting_payment', 'cod'] &&
+        incoming().proofPhotoUrl == '' &&
+        incoming().adminNote == '' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(orderId) &&
+        isValidOrder(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().customerUid == existing().customerUid &&
+        incoming().orderNumber == existing().orderNumber &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (
+            existing().customerUid == request.auth.uid &&
+            existing().status == 'pending' &&
+            incoming().status == 'cancelled' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+      allow delete: if isAdmin() && isValidId(orderId);
+    }
+
+    // 2. PII-Free Public Order Tracking
+    match /order_tracking/{trackingCode} {
+      allow get: if isValidTrackingCode(trackingCode);
+      allow list: if isAdmin() || (isSignedIn() && existing().customerUid == request.auth.uid);
+      allow create: if isVerifiedUser() &&
+        isValidTrackingCode(trackingCode) &&
+        isValidOrderTracking(incoming()) &&
+        incoming().orderNumber == trackingCode &&
+        incoming().customerUid == request.auth.uid &&
+        incoming().status == 'pending' &&
+        incoming().paymentStatus in ['awaiting_payment', 'cod'] &&
+        incoming().proofPhotoUrl == '' &&
+        incoming().statusNote == '' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        existsAfter(/databases/$(database)/documents/orders/$(incoming().orderId)) &&
+        getAfter(/databases/$(database)/documents/orders/$(incoming().orderId)).data.orderNumber == trackingCode &&
+        getAfter(/databases/$(database)/documents/orders/$(incoming().orderId)).data.customerUid == request.auth.uid &&
+        getAfter(/databases/$(database)/documents/orders/$(incoming().orderId)).data.totalXof == incoming().totalXof;
+      allow update: if isVerifiedUser() &&
+        isValidTrackingCode(trackingCode) &&
+        isValidOrderTracking(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().customerUid == existing().customerUid &&
+        incoming().orderNumber == existing().orderNumber &&
+        incoming().orderId == existing().orderId &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (
+            existing().customerUid == request.auth.uid &&
+            existing().status == 'pending' &&
+            incoming().status == 'cancelled' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+      allow delete: if isAdmin() && isValidTrackingCode(trackingCode);
+    }
+
+    // 3. Stand N° 18 Daily Catalog Overrides (No PII)
+    match /products_catalog/{productId} {
+      allow get: if isValidProductId(productId);
+      allow list: if true;
+      allow create: if isAdmin() &&
+        isValidProductId(productId) &&
+        isValidProductCatalogOverride(incoming()) &&
+        incoming().productId == productId &&
+        incoming().updatedBy == request.auth.uid &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidProductId(productId) &&
+        isValidProductCatalogOverride(incoming()) &&
+        incoming().productId == existing().productId &&
+        incoming().updatedBy == request.auth.uid &&
+        incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidProductId(productId);
+    }
+
+    // 4. Admins RBAC Registry
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && (
+        isAdmin() ||
+        (isSignedIn() && request.auth.uid == adminUid)
+      );
+      allow list: if isAdmin();
+      allow create: if isAdmin() &&
+        isValidId(adminUid) &&
+        isValidAdminUser(incoming()) &&
+        incoming().uid == adminUid &&
+        incoming().createdAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(adminUid) &&
+        isValidAdminUser(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(adminUid);
+    }
+  }
+}
