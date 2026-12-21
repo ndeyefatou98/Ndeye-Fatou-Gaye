@@ -1,16 +1,19 @@
+import { useRef } from 'react';
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { SANDIKA_LOGO_PATH } from '../data/products';
 import { ProductCategory } from '../types/shop';
 import { buildWhatsAppTrackingUrl } from '../utils/format';
 import { CardBrandIcon, OrangeMoneyIcon, WaveIcon } from './PaymentIcons';
+import { BotanicalDecor } from './BotanicalDecor';
 
 interface FooterProps {
   onGoHome: () => void;
   onGoSection: (sectionId: string) => void;
   onSelectCategory: (category: 'Tout' | ProductCategory) => void;
   onOpenGiftFlow: () => void;
+  onOpenConseils: () => void;
   onOpenAssistant: () => void;
-  onOpenAdmin: () => void;
+  onHiddenAdminTrigger?: () => void;
 }
 
 function TikTokLogo({ className = 'h-4 w-4' }: { className?: string }) {
@@ -52,9 +55,30 @@ export function Footer({
   onGoSection,
   onSelectCategory,
   onOpenGiftFlow,
+  onOpenConseils,
   onOpenAssistant,
-  onOpenAdmin,
+  onHiddenAdminTrigger,
 }: FooterProps) {
+  const adminTapRef = useRef<{ count: number; lastTs: number }>({
+    count: 0,
+    lastTs: 0,
+  });
+
+  const handleCopyrightTap = () => {
+    if (!onHiddenAdminTrigger) return;
+    const now = Date.now();
+    if (now - adminTapRef.current.lastTs > 2500) {
+      adminTapRef.current = { count: 1, lastTs: now };
+      return;
+    }
+    const nextCount = adminTapRef.current.count + 1;
+    adminTapRef.current = { count: nextCount, lastTs: now };
+    if (nextCount >= 5) {
+      adminTapRef.current = { count: 0, lastTs: 0 };
+      onHiddenAdminTrigger();
+    }
+  };
+
   const scrollToCatalog = (category: 'Tout' | ProductCategory) => {
     onSelectCategory(category);
   };
@@ -87,14 +111,16 @@ export function Footer({
   ];
 
   return (
-    <footer className="relative bg-[#193B17] text-white">
+    <footer className="relative overflow-hidden bg-sandika-footer-dark text-white">
       {/* Accent supérieur fin en harmonie avec le logo Sandika */}
       <div
         aria-hidden="true"
-        className="h-[3px] w-full bg-gradient-to-r from-[#4B9324] via-[#F4A918] to-[#E64815]"
+        className="relative z-10 h-[3px] w-full bg-gradient-to-r from-[#4B9324] via-[#F4A918] to-[#E64815]"
       />
 
-      <div className="mx-auto max-w-[1440px] px-6 pt-12 pb-10 lg:px-12 lg:pt-14">
+      <BotanicalDecor variant="footer" />
+
+      <div className="relative z-10 mx-auto max-w-[1440px] px-6 pt-12 pb-10 lg:px-12 lg:pt-14">
         {/* Bandeau signature : Logo + slogan à gauche, Réseaux sociaux officiels à droite */}
         <div className="flex flex-col justify-between gap-6 border-b border-white/15 pb-9 lg:flex-row lg:items-center">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
@@ -153,10 +179,10 @@ export function Footer({
             </button>
           </div>
 
-          {/* Colonne 2 : Le marché */}
+          {/* Colonne 2 : Navigation */}
           <div className="lg:col-span-2">
             <p className="text-xs font-semibold tracking-wider text-[#A9CC99]">
-              Le marché
+              Navigation
             </p>
             <ul className="mt-4 space-y-3 text-sm text-white/90">
               <li>
@@ -174,7 +200,7 @@ export function Footer({
                   onClick={() => scrollToCatalog('Tout')}
                   className="cursor-pointer transition-colors hover:text-[#F4A918]"
                 >
-                  Le marché
+                  Boutique
                 </button>
               </li>
               <li>
@@ -184,6 +210,15 @@ export function Footer({
                   className="cursor-pointer transition-colors hover:text-[#F4A918]"
                 >
                   Nos paniers
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={onOpenConseils}
+                  className="cursor-pointer text-left transition-colors hover:text-[#F4A918]"
+                >
+                  Conseils &amp; Bienfaits
                 </button>
               </li>
               <li>
@@ -222,15 +257,6 @@ export function Footer({
                   Suivi de commande en direct
                 </button>
               </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={onOpenAdmin}
-                  className="cursor-pointer text-left text-[#C8DEC0] underline-offset-4 transition-colors hover:text-[#F4A918] hover:underline"
-                >
-                  Espace Stand N° 18 (Admin)
-                </button>
-              </li>
             </ul>
 
             <div className="mt-5 flex items-center gap-2">
@@ -259,7 +285,7 @@ export function Footer({
                 href={buildWhatsAppTrackingUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#F4A918] px-5 py-2.5 text-xs font-bold text-[#1C1917] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFB732] whitespace-nowrap"
+                className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#F4A918] px-5 text-[13px] font-bold text-[#1C1917] shadow-sm whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFB732]"
               >
                 <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>Écrire sur WhatsApp</span>
@@ -274,7 +300,7 @@ export function Footer({
         {/* Filet séparateur + barre inférieure avec réseaux sociaux à droite */}
         <div className="flex flex-col justify-between gap-4 border-t border-white/15 pt-6 text-xs text-[#B6D1AC] lg:flex-row lg:items-center">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <p>
+            <p onClick={handleCopyrightTap} className="select-none">
               © {new Date().getFullYear()} Les Délices de Sandika · Marché Sandika, Pikine. Tous droits réservés.
             </p>
             <span aria-hidden="true" className="hidden sm:inline">·</span>

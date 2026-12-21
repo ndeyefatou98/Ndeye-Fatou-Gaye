@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { MessageSquareText } from 'lucide-react';
 import { AssistantPage } from './components/AssistantPage';
 import { CartDrawer } from './components/CartDrawer';
 import { CatalogSection } from './components/CatalogSection';
 import { ComposeBasketSection } from './components/ComposeBasketSection';
+import { ConseilsPage } from './components/ConseilsPage';
 import { CraftsmanshipSection } from './components/CraftsmanshipSection';
 import { DiasporaBasketsSection } from './components/DiasporaBasketsSection';
 import { Footer } from './components/Footer';
@@ -63,18 +65,23 @@ export default function App() {
     readStorage<CurrencyCode>(CURRENCY_STORAGE_KEY, 'XOF'),
   );
 
-  const [activeView, setActiveView] = useState<
-    'home' | 'shop' | 'baskets' | 'compose' | 'assistant' | 'admin'
-  >(() => {
-    if (typeof window === 'undefined') return 'home';
+  const isAdminUrl = () => {
+    if (typeof window === 'undefined') return false;
     const path = window.location.pathname.toLowerCase();
     const hash = window.location.hash.toLowerCase();
     const params = new URLSearchParams(window.location.search);
-    if (path === '/admin' || hash === '#admin' || params.get('admin') === '1') {
-      return 'admin';
-    }
-    return 'home';
-  });
+    return (
+      path === '/admin' ||
+      path === '/admin/' ||
+      hash === '#admin' ||
+      hash === '#/admin' ||
+      params.get('admin') === '1'
+    );
+  };
+
+  const [activeView, setActiveView] = useState<
+    'home' | 'shop' | 'baskets' | 'compose' | 'conseils' | 'assistant' | 'admin'
+  >(() => (isAdminUrl() ? 'admin' : 'home'));
   const [selectedCategory, setSelectedCategory] = useState<
     'Tout' | 'Favoris' | ProductCategory
   >('Tout');
@@ -113,25 +120,62 @@ export default function App() {
           ? 'Offrir — Panier Teranga · SANDIKA délices'
           : 'Nos paniers · Offrir depuis la diaspora — SANDIKA délices',
       compose: 'Composer un panier — SANDIKA délices',
+      conseils: 'Conseils & Bienfaits — SANDIKA délices',
       assistant: 'Assistant Français / Wólof — SANDIKA délices',
       admin: 'Espace Stand — SANDIKA délices',
     };
     document.title = titles[activeView];
   }, [activeView, basketStep]);
 
+  const openAdminPanel = useCallback(() => {
+    setActiveView('admin');
+    window.setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 40);
+  }, []);
+
   useEffect(() => {
-    const handleHashChange = () => {
-      if (window.location.hash.toLowerCase() === '#admin') {
+    const handleLocationChange = () => {
+      if (isAdminUrl()) {
         setActiveView('admin');
       }
     };
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
-  }, []);
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (
+        (event.ctrlKey || event.metaKey) &&
+        event.shiftKey &&
+        event.key.toLowerCase() === 'a'
+      ) {
+        event.preventDefault();
+        openAdminPanel();
+      }
+    };
+    window.addEventListener('hashchange', handleLocationChange);
+    window.addEventListener('popstate', handleLocationChange);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('hashchange', handleLocationChange);
+      window.removeEventListener('popstate', handleLocationChange);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [openAdminPanel]);
 
   const clearAdminHash = () => {
-    if (window.location.hash.toLowerCase() === '#admin') {
-      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    if (typeof window === 'undefined') return;
+    const path = window.location.pathname.toLowerCase();
+    const hash = window.location.hash.toLowerCase();
+    const params = new URLSearchParams(window.location.search);
+    const hasAdminQuery = params.get('admin') === '1';
+    const hasAdminHash = hash === '#admin' || hash === '#/admin';
+    const hasAdminPath = path === '/admin' || path === '/admin/';
+    if (hasAdminHash || hasAdminQuery || hasAdminPath) {
+      if (hasAdminQuery) params.delete('admin');
+      const nextPath = hasAdminPath ? '/' : window.location.pathname;
+      const nextSearch = params.toString() ? `?${params.toString()}` : '';
+      window.history.replaceState(null, '', `${nextPath}${nextSearch}`);
     }
   };
 
@@ -188,11 +232,9 @@ export default function App() {
     }, 40);
   };
 
-  const navigateToAdmin = () => {
-    setActiveView('admin');
-    if (window.location.hash !== '#admin') {
-      window.history.replaceState(null, '', '#admin');
-    }
+  const navigateToConseils = () => {
+    clearAdminHash();
+    setActiveView('conseils');
     window.setTimeout(() => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }, 40);
@@ -325,10 +367,12 @@ export default function App() {
 
   const handleQuickAddWithMaturity = (
     product: Product,
-    maturity: MaturityChoice,
+    maturity?: MaturityChoice,
   ) => {
     const defaultVariant = product.variants[0]?.id ?? '';
-    handleAddToCart(product.id, defaultVariant, 1, true, maturity);
+    const cleanMaturity =
+      product.category === 'Édition Export' ? undefined : maturity;
+    handleAddToCart(product.id, defaultVariant, 1, true, cleanMaturity);
   };
 
   const handleQuickAddFromComposer = (product: Product) => {
@@ -560,9 +604,8 @@ export default function App() {
         selectedCategory={selectedCategory}
         onOpenCart={() => setIsCartOpen(true)}
         onOpenAssistant={() => openAssistantWith('fr', 'audio')}
-        onOpenAdmin={navigateToAdmin}
+        onOpenConseils={navigateToConseils}
         onGoHome={() => navigateToHome()}
-        onGoSection={(sectionId) => navigateToHome(sectionId)}
         onNavigateCategory={handleNavigateMenuCategory}
         onOpenGiftFlow={handleOpenGiftFlow}
       />
@@ -588,6 +631,8 @@ export default function App() {
                 onOpenProduct={setActiveProduct}
                 onQuickAdd={handleQuickAddWithMaturity}
                 onOpenFullShop={() => navigateToShop('Tout')}
+                onOpenCoffrets={() => navigateToShop('Édition Export')}
+                onOpenBaskets={() => navigateToBaskets(1)}
               />
             </>
           )}
@@ -647,6 +692,16 @@ export default function App() {
             />
           )}
 
+          {activeView === 'conseils' && (
+            <ConseilsPage
+              products={liveProducts}
+              onBackToHome={() => navigateToHome()}
+              onOpenProduct={setActiveProduct}
+              onOpenShop={() => navigateToShop('Tout')}
+              onOpenAssistant={(lang) => openAssistantWith(lang, 'audio')}
+            />
+          )}
+
           {activeView === 'assistant' && (
             <AssistantPage
               products={liveProducts}
@@ -676,8 +731,9 @@ export default function App() {
         onGoSection={(sectionId) => navigateToHome(sectionId)}
         onSelectCategory={handleNavigateMenuCategory}
         onOpenGiftFlow={handleOpenGiftFlow}
+        onOpenConseils={navigateToConseils}
         onOpenAssistant={() => openAssistantWith('fr', 'audio')}
-        onOpenAdmin={navigateToAdmin}
+        onHiddenAdminTrigger={openAdminPanel}
       />
 
       <ProductModal
@@ -709,6 +765,22 @@ export default function App() {
         onRemoveItem={handleRemoveItem}
         onPlaceOrder={handlePlaceOrder}
       />
+
+      {activeView !== 'assistant' && !isCartOpen && !activeProduct && (
+        <button
+          type="button"
+          onClick={() => openAssistantWith('fr', 'audio')}
+          aria-label="Ouvrir l’Assistant IA Sandika (Français / Wolof)"
+          className="group fixed right-4 bottom-4 z-40 inline-flex h-12 cursor-pointer items-center gap-2.5 rounded-full border border-white/15 bg-[#163414] px-4 text-white shadow-[0_14px_34px_-8px_rgba(16,38,16,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1F471C] hover:shadow-[0_18px_40px_-8px_rgba(16,38,16,0.65)] active:scale-[0.97] sm:right-6 sm:bottom-6 sm:h-[52px] sm:pr-5 sm:pl-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F4A918]"
+        >
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F4A918] text-[#163414] transition-transform duration-200 group-hover:scale-105">
+            <MessageSquareText className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <span className="hidden text-[13px] font-semibold tracking-[-0.005em] whitespace-nowrap sm:inline">
+            Assistant FR / WO
+          </span>
+        </button>
+      )}
     </div>
   );
 }

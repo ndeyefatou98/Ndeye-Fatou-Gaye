@@ -22,6 +22,7 @@ import {
   PaymentStatus,
 } from '../types/shop';
 import { buildWhatsAppTrackingUrl, formatPrice } from '../utils/format';
+import { BotanicalDecor } from './BotanicalDecor';
 
 interface CraftsmanshipSectionProps {
   lastOrder: OrderConfirmation | null;
@@ -86,12 +87,7 @@ export function CraftsmanshipSection({
     };
   }, [authReady, user, lastOrder?.orderNumber]);
 
-  const [isTrackingOpen, setIsTrackingOpen] = useState(
-    Boolean(lastOrder?.orderNumber),
-  );
-
   const runTrackingLookup = async (rawCode: string) => {
-    setIsTrackingOpen(true);
     const clean = rawCode.trim().toUpperCase();
     if (!clean) {
       setTrackingError(
@@ -146,9 +142,10 @@ export function CraftsmanshipSection({
     <section
       ref={ref}
       id="offrir-diaspora"
-      className="bg-[#FAF6ED] py-16 lg:py-20"
+      className="relative overflow-x-clip bg-sandika-cream-section py-16 lg:py-22"
     >
-      <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
+      <BotanicalDecor variant="light" />
+      <div className="relative z-10 mx-auto max-w-[1440px] px-6 lg:px-12">
         {/* En-tête centré fidèle à la maquette */}
         <div
           className={`mx-auto max-w-2xl text-center transition-all duration-700 ${
@@ -162,25 +159,25 @@ export function CraftsmanshipSection({
             Offrez un panier de fraîcheur à votre famille au Sénégal
           </h2>
           <p className="mt-2.5 text-sm text-[#57524C]">
-            Vous êtes loin ? Votre attention, elle, arrive à leur porte.
+            Vous êtes loin&nbsp;? Votre attention, elle, arrive à leur porte.
           </p>
         </div>
 
-        {/* 3 étapes épurées 01 · 02 · 03 sur fond crème sans cadres superflus */}
+        {/* 3 étapes épurées 01 · 02 · 03 sur fond crème */}
         <div className="mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-8 md:grid-cols-3 lg:gap-12">
           <div
             style={{ transitionDelay: '70ms' }}
-            className={`transition-all duration-500 ${
+            className={`border-t border-[#DFD8C8] pt-6 transition-all duration-500 ${
               isVisible ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'
             }`}
           >
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#F4A918] text-xs font-bold tabular-nums text-[#1C1917]">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#F4A918] text-xs font-bold tabular-nums text-[#1C1917] shadow-[0_6px_14px_-6px_rgba(244,169,24,0.65)]">
               01
             </span>
-            <h3 className="mt-4 text-base font-semibold text-[#1C1917]">
+            <h3 className="mt-4 text-[17px] font-semibold tracking-[-0.01em] text-[#1C1917]">
               Choisissez un panier tout prêt
             </h3>
-            <p className="mt-2 text-xs leading-relaxed text-[#6B655D]">
+            <p className="mt-2 text-[13.5px] leading-relaxed text-[#5D574F]">
               Panier Teranga ou Panier Vitamines : une sélection généreuse, prête
               à offrir.
             </p>
@@ -188,17 +185,17 @@ export function CraftsmanshipSection({
 
           <div
             style={{ transitionDelay: '140ms' }}
-            className={`transition-all duration-500 ${
+            className={`border-t border-[#DFD8C8] pt-6 transition-all duration-500 ${
               isVisible ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'
             }`}
           >
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#F4A918] text-xs font-bold tabular-nums text-[#1C1917]">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#F4A918] text-xs font-bold tabular-nums text-[#1C1917] shadow-[0_6px_14px_-6px_rgba(244,169,24,0.65)]">
               02
             </span>
-            <h3 className="mt-4 text-base font-semibold text-[#1C1917]">
+            <h3 className="mt-4 text-[17px] font-semibold tracking-[-0.01em] text-[#1C1917]">
               Dites-nous à qui faire plaisir
             </h3>
-            <p className="mt-2 text-xs leading-relaxed text-[#6B655D]">
+            <p className="mt-2 text-[13.5px] leading-relaxed text-[#5D574F]">
               Indiquez le quartier à Dakar et le numéro WhatsApp du
               destinataire.
             </p>
@@ -206,17 +203,17 @@ export function CraftsmanshipSection({
 
           <div
             style={{ transitionDelay: '210ms' }}
-            className={`transition-all duration-500 ${
+            className={`border-t border-[#DFD8C8] pt-6 transition-all duration-500 ${
               isVisible ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'
             }`}
           >
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#F4A918] text-xs font-bold tabular-nums text-[#1C1917]">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#F4A918] text-xs font-bold tabular-nums text-[#1C1917] shadow-[0_6px_14px_-6px_rgba(244,169,24,0.65)]">
               03
             </span>
-            <h3 className="mt-4 text-base font-semibold text-[#1C1917]">
+            <h3 className="mt-4 text-[17px] font-semibold tracking-[-0.01em] text-[#1C1917]">
               Offrez, on s’occupe du reste
             </h3>
-            <p className="mt-2 text-xs leading-relaxed text-[#6B655D]">
+            <p className="mt-2 text-[13.5px] leading-relaxed text-[#5D574F]">
               Payez en Euro/Dollar et recevez une photo de la livraison sur
               WhatsApp.
             </p>
@@ -225,37 +222,23 @@ export function CraftsmanshipSection({
 
         <div
           style={{ transitionDelay: '260ms' }}
-          className={`mt-10 flex flex-col items-center gap-3 text-center transition-all duration-500 ${
+          className={`mt-11 flex justify-center transition-all duration-500 ${
             isVisible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
           }`}
         >
           <button
             type="button"
             onClick={onComposeGiftBasket}
-            className="inline-flex min-h-[46px] cursor-pointer items-center justify-center rounded-lg bg-[#C94A14] px-7 py-3 text-xs font-semibold tracking-wide text-white shadow-[0_12px_26px_-8px_rgba(201,74,20,0.52)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#AD3B0C] active:scale-[0.98]"
+            className="inline-flex h-12 w-full max-w-[280px] cursor-pointer items-center justify-center rounded-xl bg-[#C4420E] px-6 text-sm font-semibold text-white shadow-[0_14px_28px_-10px_rgba(196,66,14,0.55)] whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#A63509] active:scale-[0.98]"
           >
             Composer un panier cadeau
           </button>
-
-          <button
-            type="button"
-            onClick={() => setIsTrackingOpen((prev) => !prev)}
-            className="cursor-pointer text-xs font-medium text-[#2F681B] underline-offset-4 transition-colors hover:text-[#193B17] hover:underline"
-          >
-            {isTrackingOpen
-              ? 'Masquer le suivi de commande'
-              : 'Déjà commandé ? Suivre mon panier en direct'}
-          </button>
         </div>
 
-        {/* Panneau Suivi en direct + WhatsApp (ouvert sur clic ou commande récente) */}
+        {/* Bandeau Suivi en direct + WhatsApp toujours visible et épuré */}
         <div
           id="suivi-whatsapp"
-          className={`mx-auto max-w-5xl transition-all duration-300 ${
-            isTrackingOpen
-              ? 'mt-10 rounded-2xl border border-[#E5DFD2] bg-white p-6 shadow-[0_16px_40px_-18px_rgba(25,59,23,0.16)] sm:p-8'
-              : 'sr-only'
-          }`}
+          className="mx-auto mt-14 max-w-5xl scroll-mt-24 rounded-2xl border border-[#E5DFD2] bg-white/95 p-6 shadow-[0_16px_40px_-20px_rgba(25,59,23,0.14)] backdrop-blur-[2px] sm:p-8"
         >
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div className="max-w-lg">
@@ -284,25 +267,27 @@ export function CraftsmanshipSection({
                 onChange={(e) => setTrackingCode(e.target.value)}
                 placeholder="Référence (ex. SD-4812-K9M2)"
                 aria-label="Référence de commande pour suivi en direct"
-                className="min-h-[44px] rounded-lg border border-[#D8D2C5] bg-[#FCFBF8] px-4 text-xs uppercase text-[#1C1917] placeholder:normal-case placeholder:text-[#8E877D] focus:border-[#258038] focus:outline-none sm:w-56"
+                className="h-11 rounded-xl border border-[#D8D2C5] bg-[#FCFBF8] px-4 text-[13px] uppercase text-[#1C1917] placeholder:normal-case placeholder:text-[#8E877D] focus:border-[#258038] focus:outline-none sm:w-56"
               />
-              <button
-                type="submit"
-                disabled={isSearching}
-                className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#193B17] px-5 py-2.5 text-xs font-semibold text-white shadow-[0_10px_22px_-8px_rgba(25,59,23,0.48)] transition-all hover:bg-[#258038] disabled:opacity-60 whitespace-nowrap shrink-0"
-              >
-                <Search className="h-4 w-4" aria-hidden="true" />
-                <span>{isSearching ? 'Recherche...' : 'Vérifier'}</span>
-              </button>
-              <a
-                href={buildWhatsAppTrackingUrl(trackingCode.trim() || undefined)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#258038] bg-[#EDF4E7] px-4 py-2.5 text-xs font-semibold text-[#193B17] transition-colors hover:bg-[#DCE9D2] whitespace-nowrap shrink-0"
-              >
-                <MessageCircle className="h-4 w-4 text-[#258038]" aria-hidden="true" />
-                <span>WhatsApp</span>
-              </a>
+              <div className="grid grid-cols-2 gap-2.5 sm:w-[292px] shrink-0">
+                <button
+                  type="submit"
+                  disabled={isSearching}
+                  className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#163414] px-4 text-[13px] font-semibold text-white shadow-[0_10px_22px_-8px_rgba(22,52,20,0.45)] whitespace-nowrap transition-all hover:bg-[#234E1E] disabled:opacity-60"
+                >
+                  <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{isSearching ? 'Recherche...' : 'Vérifier'}</span>
+                </button>
+                <a
+                  href={buildWhatsAppTrackingUrl(trackingCode.trim() || undefined)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#258038]/50 bg-[#EDF4E7] px-4 text-[13px] font-semibold text-[#163414] whitespace-nowrap transition-colors hover:bg-[#DCE9D2]"
+                >
+                  <MessageCircle className="h-4 w-4 shrink-0 text-[#258038]" aria-hidden="true" />
+                  <span>WhatsApp</span>
+                </a>
+              </div>
             </form>
           </div>
 

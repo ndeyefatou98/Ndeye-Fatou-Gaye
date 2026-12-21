@@ -17,6 +17,7 @@ import {
 } from '../types/shop';
 import { buildWhatsAppTrackingUrl, formatPrice } from '../utils/format';
 import { ProductVisual } from './ProductVisual';
+import { BotanicalDecor } from './BotanicalDecor';
 
 type DiasporaStep = 1 | 2 | 3 | 4;
 
@@ -317,8 +318,9 @@ export function DiasporaBasketsSection({
   };
 
   return (
-    <section className="min-h-[80vh] bg-[#FAF6ED] py-10 lg:py-14">
-      <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
+    <section className="relative min-h-[80vh] overflow-x-clip bg-sandika-page-section py-10 lg:py-14">
+      <BotanicalDecor variant="light" />
+      <div className="relative z-10 mx-auto max-w-[1440px] px-6 lg:px-12">
         {/* Fil d’Ariane */}
         <nav
           aria-label="Fil d’Ariane"
@@ -649,7 +651,7 @@ export function DiasporaBasketsSection({
                   onClick={() =>
                     setShowExtraBasketPicker((prev) => !prev)
                   }
-                  className="w-full cursor-pointer rounded-xl bg-[#EEF4E5] px-4 py-3.5 text-center text-xs font-semibold text-[#245614] transition-colors hover:bg-[#E2EDD3]"
+                  className="h-11 w-full cursor-pointer rounded-xl bg-[#EEF4E5] px-4 text-center text-[13px] font-semibold text-[#245614] transition-colors hover:bg-[#E2EDD3]"
                 >
                   + Ajouter un autre panier Teranga
                 </button>
@@ -840,7 +842,7 @@ export function DiasporaBasketsSection({
                   setCurrentStep(3);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="mt-4 flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-xl bg-[#C4420E] px-5 py-3 text-xs font-semibold text-white shadow-[0_10px_22px_-8px_rgba(196,66,14,0.52)] transition-all hover:bg-[#A63509] active:scale-[0.99]"
+                className="mt-4 flex h-12 w-full cursor-pointer items-center justify-center rounded-xl bg-[#C4420E] px-5 text-sm font-semibold text-white shadow-[0_12px_24px_-8px_rgba(196,66,14,0.52)] transition-all hover:bg-[#A63509] active:scale-[0.99]"
               >
                 Continuer vers le destinataire
               </button>
@@ -853,7 +855,7 @@ export function DiasporaBasketsSection({
               <button
                 type="button"
                 onClick={() => onOpenAssistant('fr', 'text')}
-                className="mt-4 w-full cursor-pointer rounded-xl bg-[#EEF4E5] px-4 py-3 text-center text-xs font-semibold text-[#245614] transition-colors hover:bg-[#E2EDD3]"
+                className="mt-3.5 flex h-11 w-full cursor-pointer items-center justify-center rounded-xl bg-[#EEF4E5] px-4 text-center text-[13px] font-semibold text-[#245614] transition-colors hover:bg-[#E2EDD3]"
               >
                 Une question ? Assistant FR / WO
               </button>
@@ -1275,7 +1277,7 @@ export function DiasporaBasketsSection({
 
               <button
                 type="submit"
-                className="mt-4 flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-xl bg-[#C4420E] px-5 py-3 text-xs font-semibold text-white shadow-[0_10px_22px_-8px_rgba(196,66,14,0.52)] transition-all hover:bg-[#A63509] active:scale-[0.99]"
+                className="mt-4 flex h-12 w-full cursor-pointer items-center justify-center rounded-xl bg-[#C4420E] px-5 text-sm font-semibold text-white shadow-[0_12px_24px_-8px_rgba(196,66,14,0.52)] transition-all hover:bg-[#A63509] active:scale-[0.99]"
               >
                 Continuer vers le paiement
               </button>
@@ -1288,7 +1290,7 @@ export function DiasporaBasketsSection({
               <button
                 type="button"
                 onClick={() => onOpenAssistant('fr', 'text')}
-                className="mt-4 w-full cursor-pointer rounded-xl bg-[#EEF4E5] px-4 py-3 text-center text-xs font-semibold text-[#245614] transition-colors hover:bg-[#E2EDD3]"
+                className="mt-3.5 flex h-11 w-full cursor-pointer items-center justify-center rounded-xl bg-[#EEF4E5] px-4 text-center text-[13px] font-semibold text-[#245614] transition-colors hover:bg-[#E2EDD3]"
               >
                 Une question ? Assistant FR / WO
               </button>
@@ -1624,7 +1626,7 @@ export function DiasporaBasketsSection({
                     type="button"
                     disabled={isSubmitting}
                     onClick={handleConfirmOrder}
-                    className="mt-4 flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-xl bg-[#C4420E] px-5 py-3 text-xs font-semibold text-white shadow-[0_10px_22px_-8px_rgba(196,66,14,0.52)] transition-all hover:bg-[#A63509] active:scale-[0.99] disabled:opacity-60"
+                    className="mt-4 flex h-12 w-full cursor-pointer items-center justify-center rounded-xl bg-[#C4420E] px-5 text-sm font-semibold text-white shadow-[0_12px_24px_-8px_rgba(196,66,14,0.52)] transition-all hover:bg-[#A63509] active:scale-[0.99] disabled:opacity-60"
                   >
                     {isSubmitting
                       ? 'Enregistrement en cours...'
@@ -1639,7 +1641,7 @@ export function DiasporaBasketsSection({
                   <button
                     type="button"
                     onClick={() => onOpenAssistant('fr', 'text')}
-                    className="mt-4 w-full cursor-pointer rounded-xl bg-[#EEF4E5] px-4 py-3 text-center text-xs font-semibold text-[#245614] transition-colors hover:bg-[#E2EDD3]"
+                    className="mt-3.5 flex h-11 w-full cursor-pointer items-center justify-center rounded-xl bg-[#EEF4E5] px-4 text-center text-[13px] font-semibold text-[#245614] transition-colors hover:bg-[#E2EDD3]"
                   >
                     Une question ? Assistant FR / WO
                   </button>
@@ -1813,7 +1815,7 @@ export function DiasporaBasketsSection({
                     <button
                       type="button"
                       onClick={onOpenOrderTracking ?? onBackToHome}
-                      className="mt-5 inline-flex min-h-[42px] cursor-pointer items-center justify-center rounded-xl bg-[#163414] px-6 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#245614]"
+                      className="mt-5 inline-flex h-11 cursor-pointer items-center justify-center rounded-xl bg-[#163414] px-6 text-[13px] font-semibold text-white transition-colors hover:bg-[#234E1E]"
                     >
                       Retrouver mes commandes
                     </button>
@@ -1878,7 +1880,7 @@ export function DiasporaBasketsSection({
                       href={confirmedOrder.checkoutUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-3.5 flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl bg-[#163414] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#245614]"
+                      className="mt-3.5 flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#163414] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#234E1E]"
                     >
                       <span>Finaliser le règlement en ligne</span>
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1889,7 +1891,7 @@ export function DiasporaBasketsSection({
                     href={buildWhatsAppTrackingUrl(confirmedOrder.orderNumber)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-3.5 flex min-h-[44px] w-full items-center justify-center rounded-xl bg-[#C4420E] px-5 py-3 text-xs font-semibold text-white shadow-[0_10px_22px_-8px_rgba(196,66,14,0.52)] transition-all hover:bg-[#A63509]"
+                    className="mt-3.5 flex h-12 w-full items-center justify-center rounded-xl bg-[#C4420E] px-5 text-sm font-semibold text-white shadow-[0_12px_24px_-8px_rgba(196,66,14,0.52)] transition-all hover:bg-[#A63509]"
                   >
                     Recevoir le suivi sur WhatsApp
                   </a>
@@ -1897,7 +1899,7 @@ export function DiasporaBasketsSection({
                   <button
                     type="button"
                     onClick={() => onOpenAssistant('fr', 'text')}
-                    className="mt-2.5 flex min-h-[42px] w-full cursor-pointer items-center justify-center rounded-xl bg-[#EEF4E5] px-4 py-2.5 text-xs font-semibold text-[#245614] transition-colors hover:bg-[#E2EDD3]"
+                    className="mt-2.5 flex h-11 w-full cursor-pointer items-center justify-center rounded-xl bg-[#EEF4E5] px-4 text-[13px] font-semibold text-[#245614] transition-colors hover:bg-[#E2EDD3]"
                   >
                     Contacter l’assistant FR / WO
                   </button>

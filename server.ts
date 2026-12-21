@@ -3,13 +3,23 @@ import express from 'express';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { GoogleGenAI, Type } from '@google/genai';
+import { GoogleGenAI } from '@google/genai';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 3000;
 const IS_PROD = process.env.NODE_ENV === 'production';
+
+// Client principal Interactions API (text / JSON rapide)
+const ai = new GoogleGenAI({
+  apiKey: process.env.GEMINI_API_KEY,
+  httpOptions: {
+    headers: {
+      'User-Agent': 'aistudio-build',
+    },
+  },
+});
 
 // SDK 3.x nécessite apiVersion: 'v1beta' pour gemini-3.5-transcribe et gemini-3.8-flash-lite-tts
 const audioAi = new GoogleGenAI({
@@ -22,70 +32,89 @@ const audioAi = new GoogleGenAI({
   },
 });
 
-const TEXT_MODELS_PRIORITY = [
-  'gemini-4-hydrogen',
-  'gemini-3-flash-preview',
-  'gemini-3.1-flash-lite-preview',
+// Priorité orientée vitesse : gemini-helium en réflexion minimale (ultra-rapide)
+const TEXT_MODELS_PRIORITY: Array<{
+  model: string;
+  thinkingLevel: 'minimal' | 'low';
+}> = [
+  { model: 'gemini-helium', thinkingLevel: 'minimal' },
+  { model: 'gemini-3.5-flash-lite', thinkingLevel: 'minimal' },
+  { model: 'gemini-4-hydrogen', thinkingLevel: 'low' },
 ];
 
-const SANDIKA_CATALOG_CONTEXT = `
-Boutique : SANDIKA délices — Marché Sandika, Stand N° 18, Commune de Pikine, Dakar, Sénégal.
-Cibles :
-1. Principale : Sénégalais de la diaspora (France, Europe, USA, Canada) souhaitant envoyer des paniers de fruits frais de saison à leurs proches à Dakar/Pikine/Banlieue avec preuve photo et suivi WhatsApp en direct, ou commander des coffrets export (bouye, bissap).
-2. Secondaire : Consommateurs locaux à Dakar, Pikine, Guédiawaye, Thiaroye, Keur Massar, Parcelles Assainies, Plateau, Almadies (livraison en 2h le jour même ou retrait au Marché Sandika).
+// Cache mémoire léger pour rendre la relecture TTS quasi instantanée
+const TTS_CACHE_MAX = 50;
+const ttsCache = new Map<string, { audioBase64: string; mimeType: string }>();
 
-Catalogue actuel et prix :
-- id: "mangue-kent-senegal" | Mangues Kent de Casamance · 2kg (Mango Kent bu neex) : 3 500 FCFA (≈ 5,35 €) / Caisse Famille 5 kg : 6 500 FCFA (≈ 9,90 €).
-- id: "corossol-thies" | Corossol de Thiès (Corossol bu tooy) : 3 000 FCFA (≈ 4,60 €) / Lot 2 pièces : 5 500 FCFA (≈ 8,40 €).
-- id: "madd-casamance" | Madd de Casamance (Màdd bu Casamance, 1 kg) : 2 500 FCFA (≈ 3,80 €) / Seau Famille 2,5 kg : 6 000 FCFA (≈ 9,15 €).
-- id: "ditakh-frais-cayor" | Ditakh frais du Cayor (Ditax bu neex, 1 kg) : 2 000 FCFA (≈ 3,05 €) / Grand Panier 3 kg : 5 500 FCFA (≈ 8,40 €).
-- id: "panier-teranga-diaspora" | Panier Teranga Diaspora (Mbagg u Teranga, 8 kg assortiment famille avec photo WhatsApp) : 14 500 FCFA (≈ 22,10 €) / Grand Panier Keur Gui 14 kg : 23 000 FCFA (≈ 35,05 €).
-- id: "solom-senegal" | Solom (Solom bu neex, 1,2 kg) : 1 500 FCFA (≈ 2,29 €) / Grand Format 2,5 kg : 4 000 FCFA (≈ 6,10 €).
-- id: "bissap-baobab-bouye" | Baobab (Bouye) & Bissap rouge (Buy ak Bisaab bu xonq, 750 g) : 2 500 FCFA (≈ 3,80 €) / Coffret Export 2 kg : 6 500 FCFA (≈ 9,90 €).
-- id: "panier-vitamines-dakar" | Panier Vitamines de Pikine (Mbagg u Pikine tey, 5 kg fruits frais mélangés) : 9 500 FCFA (≈ 14,50 €) / Panier 9 kg : 16 000 FCFA (≈ 24,40 €).
-- id: "ananas-victoria-casamance" | Ananas Victoria parfumé (Ananaas bu neex, env. 1,2 kg) : 1 500 FCFA (≈ 2,30 €) / Lot 3 pièces : 4 000 FCFA (≈ 6,10 €).
-- id: "goyave-rose-niayes" | Goyave rose des Niayes (Guyaab bu xonq, 1 kg) : 2 000 FCFA (≈ 3,05 €) / Panier 2 kg : 3 800 FCFA (≈ 5,80 €).
-- id: "coco-trio-senegal" | Coco Lait, Coco Gingembre & Coco Menthe (Koko Lait, Jinjer ak Naanaa, Trio 3 sachets) : 3 000 FCFA (≈ 4,60 €) / Lot Export 6 sachets : 5 500 FCFA (≈ 8,40 €).
-- id: "gingembre-citron-sandika" | Duo Gingembre & Citrons verts (Jinjer ak Limoŋ bu vert, 1,5 kg) : 2 500 FCFA (≈ 3,80 €) / Format Famille 3 kg : 4 700 FCFA (≈ 7,15 €).
-- id: "panier-ndiambour-decouverte" | Panier Découverte du Marché (Mbagg u Découverte, 4 kg) : 7 500 FCFA (≈ 11,45 €) / Double Panier 8 kg : 13 500 FCFA (≈ 20,60 €).
-- id: "panier-prestige-maman" | Panier Prestige « Spécial Yaay » (Mbagg u Yaay ak Teranga, 12 kg avec ruban et photo WhatsApp, livraison Dakar incluse) : 22 000 FCFA (≈ 33,55 €) / Corbeille Royale 18 kg : 31 000 FCFA (≈ 47,25 €).
-- id: "panier-saveurs-sauvages" | Panier Saveurs Sauvages du Terroir (Mbagg u Áll bi, 4,5 kg Ditakh, Madd, Dakhar & Bouye) : 8 500 FCFA (≈ 12,95 €) / Grand Panier Terroir 8 kg : 15 000 FCFA (≈ 22,85 €).
-- id: "panier-jus-vitalite" | Panier Jus & Vitalité Maison (Mbagg u Ndox mi neex, 6 kg Corossol, Bissap, Gingembre, Citrons & Ananas) : 11 000 FCFA (≈ 16,75 €) / Format Réception 11 kg : 19 000 FCFA (≈ 28,95 €).
-- id: "sideme-senegal" | Sidème (Sidém bu neex, 500 g) : 1 000 FCFA (≈ 1,52 €) / Lot Famille 2,5 kg : 3 500 FCFA (≈ 5,34 €).
-- id: "papaye-locale-niayes" | Papaye locale (Papaye bu neex, env. 1,5 kg) : 2 000 FCFA (≈ 3,05 €) / Lot 2 pièces : 3 800 FCFA (≈ 5,80 €).
-- id: "panier-teranga-soleil" | Panier Teranga (5 kg environ · 4 à 6 personnes) : 12 000 FCFA (≈ 18,29 €).
-- id: "panier-vitamines-soleil" | Panier Vitamines (3 kg environ · 2 à 3 personnes) : 8 500 FCFA (≈ 12,96 €).
-- id: "panier-famille-genereux" | Panier Famille (8 kg environ · 6 à 8 personnes) : 18 000 FCFA (≈ 27,44 €).
-- id: "panier-teranga-hibiscus" | Panier Teranga Prestige (5 kg environ · 4 à 6 personnes) : 12 000 FCFA (≈ 18,29 €).
-- id: "coffret-terroir-ndir" | Coffret Terroir (Ndir, Soumpou et Dégué · 3 kg environ) : 8 500 FCFA (≈ 12,96 €).
-- id: "coffret-gourmand-noix" | Coffret Gourmand (Mangues, noix, gâteau coco et gâteau guerté · 8 kg environ) : 18 000 FCFA (≈ 27,44 €).
-- id: "dank-senegal" | Dank (Le sachet de 500g) : 500 FCFA (≈ 0,76 €).
-- id: "coco-frais-sandika" | Coco (La pièce) : 1 000 FCFA (≈ 1,52 €).
-- id: "baobab-pain-singe" | Baobab (pain de singe, 1 kg) : 2 000 FCFA (≈ 3,05 €).
-- id: "amande-senegal" | Amande (1 kg) : 2 000 FCFA (≈ 3,05 €).
-- id: "arachide-guerte-senegal" | Arachide (1 kg) : 700 FCFA (≈ 1,07 €).
-- id: "gateau-coco-sandika" | Gateau coco (Le sachet) : 500 FCFA (≈ 0,76 €).
-- id: "gingembre-frais-sandika" | Gingembre (Le sachet · 1kg) : 2 500 FCFA (≈ 3,81 €).
-- id: "bissap-rouge-sandika" | Bissap (Le sachet de 1kg) : 2 000 FCFA (≈ 3,05 €).
-- id: "bouye-pulpe-senegal" | Bouye (500g) : 1 500 FCFA (≈ 2,29 €).
-- id: "ndiir-senegal" | Ndiir (Le sachet de 500g) : 1 000 FCFA (≈ 1,52 €).
-- id: "darkasse-cajou-senegal" | Darkassé (1kg) : 2 000 FCFA (≈ 3,05 €).
-- id: "cerise-senegal" | Cérise (Le panier · env. 1kg) : 2 000 FCFA (≈ 3,05 €).
+function getCachedTts(key: string) {
+  const hit = ttsCache.get(key);
+  if (!hit) return undefined;
+  ttsCache.delete(key);
+  ttsCache.set(key, hit);
+  return hit;
+}
 
-Livraison & Paiement :
-- Retrait gratuit au stand N° 18 SANDIKA délices (Marché Sandika, Pikine).
-- Livraison express Dakar & Pikine en 2h le jour même : 1 500 FCFA (≈ 2,30 €), offerte dès 20 000 FCFA (≈ 30,50 €).
-- Paiement accepté : Wave, Orange Money, Carte bancaire (Visa / Mastercard) ou espèces à la livraison.
-- Suivi de commande en temps réel sur WhatsApp (+221 77 450 82 10).
-- Horaires d'ouverture : du lundi au samedi, de 10h à 20h.
-`;
+function setCachedTts(key: string, value: { audioBase64: string; mimeType: string }) {
+  if (ttsCache.size >= TTS_CACHE_MAX) {
+    const oldestKey = ttsCache.keys().next().value;
+    if (oldestKey) ttsCache.delete(oldestKey);
+  }
+  ttsCache.set(key, value);
+}
 
-const ASSISTANT_SYSTEM_INSTRUCTION = `Tu es Nafi, l'assistante commerciale bilingue (Français et Wolof) de "SANDIKA délices", située au Marché Sandika, Stand N° 18 à Pikine (Dakar, Sénégal).
-Règles strictes :
-1. Réponds TOUJOURS de façon chaleureuse, authentique et concise avec à la fois une version française naturelle (frenchText) ET une traduction/transcription fidèle en wolof courant de Dakar (wolofText).
-2. Adapte tes recommandations selon que le client est de la diaspora (envoi à sa famille à Dakar/Pikine avec photo WhatsApp, ou coffret export) ou résident local à Dakar/Pikine.
-3. Utilise exclusivement les produits, tarifs (en FCFA et EUR) et modalités de livraison du contexte ci-dessous.
-4. Ne mets dans "recommendedProductIds" que des identifiants exacts présents dans le catalogue si pertinent (sinon tableau vide).
+const SANDIKA_CATALOG_CONTEXT = `SANDIKA délices — Marché Sandika, Stand N° 18, Pikine (Dakar). Diaspora (photo WhatsApp + coffrets export) & clients locaux (livraison 2h).
+Produits (id | nom | FCFA / EUR) :
+- mangue-kent-senegal | Mangues Kent 2kg (5kg: 6500) | 3500 / 5,35€
+- corossol-thies | Corossol de Thiès 1kg | 3000 / 4,60€
+- madd-casamance | Madd Casamance 1kg (2,5kg: 6000) | 2500 / 3,80€
+- ditakh-frais-cayor | Ditakh du Cayor 1kg (3kg: 5500) | 2000 / 3,05€
+- solom-senegal | Solom 1,2kg (2,5kg: 4000) | 1500 / 2,29€
+- sideme-senegal | Sidème 500g (2,5kg: 3500) | 1000 / 1,52€
+- papaye-locale-niayes | Papaye locale 1,5kg | 2000 / 3,05€
+- goyave-rose-niayes | Goyave rose 1kg | 2000 / 3,05€
+- ananas-victoria-casamance | Ananas Victoria 1,2kg | 1500 / 2,30€
+- darkasse-cajou-senegal | Darkassé 1kg | 2000 / 3,05€
+- cerise-senegal | Cérise 1kg | 2000 / 3,05€
+- dank-senegal | Dank 500g | 500 / 0,76€
+- ndiir-senegal | Ndiir 500g | 1000 / 1,52€
+- coco-frais-sandika | Coco pièce | 1000 / 1,52€
+- baobab-pain-singe | Baobab entier 1kg | 2000 / 3,05€
+- bouye-pulpe-senegal | Coffret Douceurs du Terroir (prêt à manger) | 1500 / 2,29€
+- bissap-rouge-sandika | Coffret Bissap, Dattes & Gâteaux (prêt à manger) | 2000 / 3,05€
+- bissap-baobab-bouye | Coffret Saveurs & Noix (prêt à manger) | 2500 / 3,80€
+- gingembre-frais-sandika | Gingembre frais 1kg | 2500 / 3,81€
+- gingembre-citron-sandika | Coffret Croquant Gingembre & Fruits (prêt à manger) | 2500 / 3,80€
+- amande-senegal | Coffret Amandes & Fruits Séchés (prêt à manger) | 2000 / 3,05€
+- arachide-guerte-senegal | Arachide 1kg | 700 / 1,07€
+- gateau-coco-sandika | Coffret Gâteau Coco & Guerté (prêt à manger) | 500 / 0,76€
+- coco-trio-senegal | Trio Coco Lait/Gingembre/Menthe | 3000 / 4,60€
+- panier-teranga-soleil | Panier Teranga 5kg (4-6 pers.) | 12000 / 18,29€
+- panier-vitamines-soleil | Panier Vitamines 3kg (2-3 pers.) | 8500 / 12,96€
+- panier-famille-genereux | Panier Famille 8kg (6-8 pers.) | 18000 / 27,44€
+- panier-teranga-hibiscus | Panier Teranga Prestige 5kg | 12000 / 18,29€
+- panier-teranga-diaspora | Panier Teranga Diaspora 8kg | 14500 / 22,10€
+- panier-vitamines-dakar | Panier Vitamines Pikine 5kg | 9500 / 14,50€
+- panier-ndiambour-decouverte | Panier Découverte 4kg | 7500 / 11,45€
+- panier-prestige-maman | Panier Prestige Spécial Yaay 12kg (livraison incluse) | 22000 / 33,55€
+- panier-saveurs-sauvages | Panier Saveurs Sauvages 4,5kg | 8500 / 12,95€
+- panier-jus-vitalite | Panier Jus & Vitalité 6kg | 11000 / 16,75€
+- coffret-terroir-ndir | Coffret Terroir 3kg (export) | 8500 / 12,96€
+- coffret-gourmand-noix | Coffret Gourmand 8kg (export) | 18000 / 27,44€
+- panier-royal-sandika | Panier Royal Teranga 10kg | 19500 / 29,73€
+- panier-gourmand-duos | Panier Duo Fruits & Coffret | 21500 / 32,78€
+- coffret-dakhar-sidem-noix | Coffret Dakhar, Sidèm & Noix (prêt à manger) | 3500 / 5,34€
+- coffret-pause-ataya-coco | Coffret Pause Ataya & Coco (prêt à manger) | 3000 / 4,57€
+- coffret-prestige-cajou-fruits | Coffret Prestige Cajou & Fruits (prêt à manger) | 5500 / 8,38€
+Livraison : Retrait gratuit Stand N° 18 (Pikine). Express Dakar 2h : 1500 FCFA (offerte dès 20000 FCFA).
+Paiement : Wave, Orange Money, Carte (Visa/Mastercard), espèces. WhatsApp suivi : +221 77 450 82 10. Lun-Sam 10h-20h.
+Conseils bien-être (tradition culinaire, non médical) : Bouye/ditakh à froid pour préserver vitamine C ; bissap infusion courte ; mangue/papaye mûres hors frigo.`;
+
+const ASSISTANT_SYSTEM_INSTRUCTION = `Tu es Nafi, assistante bilingue (Français/Wolof) de SANDIKA délices (Marché Sandika, Stand N° 18, Pikine).
+Règles :
+1. Réponds de manière chaleureuse et très concise (1 à 2 phrases max) en français naturel (frenchText) ET en wolof courant de Dakar (wolofText).
+2. Adapte selon client diaspora (photo WhatsApp, coffret export) ou local à Dakar.
+3. Utilise uniquement les produits, prix et règles du catalogue ci-dessous.
+4. Mets uniquement des IDs exacts du catalogue dans recommendedProductIds (1 à 2 max si pertinent, sinon []).
 
 ${SANDIKA_CATALOG_CONTEXT}`;
 
@@ -134,22 +163,31 @@ function isRetryableError(err: unknown): boolean {
   );
 }
 
-async function generateTextWithFallback(
-  params: Omit<Parameters<typeof audioAi.models.generateContent>[0], 'model'>,
+async function generateInteractionWithFallback(
+  params: Omit<
+    Parameters<typeof ai.interactions.create>[0],
+    'model' | 'generation_config' | 'store'
+  > & { stream?: false },
 ) {
   let lastError: unknown;
-  for (const model of TEXT_MODELS_PRIORITY) {
+  for (const candidate of TEXT_MODELS_PRIORITY) {
     try {
-      return await audioAi.models.generateContent({
-        model,
+      return await ai.interactions.create({
         ...params,
+        model: candidate.model,
+        generation_config: {
+          thinking_level: candidate.thinkingLevel,
+        },
+        store: false,
       });
     } catch (err) {
       lastError = err;
       if (!isRetryableError(err)) {
         throw err;
       }
-      console.warn(`[SANDIKA IA] Modèle ${model} indisponible, bascule vers le suivant.`);
+      console.warn(
+        `[SANDIKA IA] Modèle ${candidate.model} indisponible, bascule vers le suivant.`,
+      );
     }
   }
   throw lastError;
@@ -198,28 +236,26 @@ async function startServer() {
         ? `${langHint}Historique récent :\n${formattedHistory}\n\nNouveau message du client :\n${message.trim()}`
         : `${langHint}${message.trim()}`;
 
-      const response = await generateTextWithFallback({
-        contents: prompt,
-        config: {
-          systemInstruction: ASSISTANT_SYSTEM_INSTRUCTION,
-          responseMimeType: 'application/json',
-          responseSchema: {
-            type: Type.OBJECT,
+      const interaction = await generateInteractionWithFallback({
+        input: prompt,
+        system_instruction: ASSISTANT_SYSTEM_INSTRUCTION,
+        response_format: {
+          type: 'text',
+          mime_type: 'application/json',
+          schema: {
+            type: 'object',
             properties: {
               frenchText: {
-                type: Type.STRING,
-                description: 'Réponse naturelle et précise en français.',
+                type: 'string',
+                description: 'Réponse naturelle et concise en français (1-2 phrases).',
               },
               wolofText: {
-                type: Type.STRING,
-                description:
-                  'Transcription / traduction fidèle de la même réponse en wolof sénégalais naturel.',
+                type: 'string',
+                description: 'Même réponse en wolof sénégalais naturel.',
               },
               recommendedProductIds: {
-                type: Type.ARRAY,
-                items: { type: Type.STRING },
-                description:
-                  'Identifiants des produits conseillés parmi mangue-kent-senegal, corossol-thies, madd-casamance, ditakh-frais-cayor, panier-teranga-diaspora, solom-senegal, bissap-baobab-bouye, panier-vitamines-dakar, ananas-victoria-casamance, goyave-rose-niayes, coco-trio-senegal, gingembre-citron-sandika, panier-ndiambour-decouverte, panier-prestige-maman, panier-saveurs-sauvages, panier-jus-vitalite, sideme-senegal.',
+                type: 'array',
+                items: { type: 'string' },
               },
             },
             required: ['frenchText', 'wolofText', 'recommendedProductIds'],
@@ -227,7 +263,7 @@ async function startServer() {
         },
       });
 
-      const parsed = JSON.parse((response.text ?? '{}').trim() || '{}');
+      const parsed = JSON.parse((interaction.output_text ?? '{}').trim() || '{}');
       res.json({
         frenchText:
           parsed.frenchText ??
@@ -265,32 +301,35 @@ async function startServer() {
     }
 
     try {
-      // Étape 1 : Transcription audio fidèle via gemini-3.5-transcribe (endpoint v1beta requis)
-      const audioPart = {
-        inlineData: {
-          mimeType,
+      // Étape 1 : Transcription audio rapide via gemini-3.5-transcribe (endpoint v1beta)
+      const audioInput = [
+        {
+          type: 'audio' as const,
+          mime_type: mimeType,
           data: audioBase64,
         },
-      };
-      const transcribePrompt = {
-        text: 'Transcris exactement cet enregistrement vocal. La personne peut parler en français, en wolof ou mélanger les deux langues (français/wolof de Dakar). Ne traduis pas encore, donne uniquement la transcription fidèle.',
-      };
+        {
+          type: 'text' as const,
+          text: 'Transcris exactement cet audio (français, wolof ou mélange des deux). Donne uniquement la transcription fidèle.',
+        },
+      ];
 
       let rawTranscript = '';
       try {
-        const transcribeResult = await audioAi.models.generateContent({
+        const transcribeResult = await audioAi.interactions.create({
           model: 'gemini-3.5-transcribe',
-          contents: { parts: [audioPart, transcribePrompt] },
+          input: audioInput,
+          store: false,
         });
-        rawTranscript = (transcribeResult.text ?? '').trim();
+        rawTranscript = (transcribeResult.output_text ?? '').trim();
       } catch (transcribeErr) {
         if (!isRetryableError(transcribeErr)) {
           throw transcribeErr;
         }
-        const fallbackTranscribe = await generateTextWithFallback({
-          contents: { parts: [audioPart, transcribePrompt] },
+        const fallbackTranscribe = await generateInteractionWithFallback({
+          input: audioInput,
         });
-        rawTranscript = (fallbackTranscribe.text ?? '').trim();
+        rawTranscript = (fallbackTranscribe.output_text ?? '').trim();
       }
 
       if (!rawTranscript) {
@@ -301,26 +340,28 @@ async function startServer() {
         return;
       }
 
-      // Étape 2 : Alignement bilingue Français ↔ Wolof + réponse assistante SANDIKA délices
-      const bilingualResult = await generateTextWithFallback({
-        contents: `Voici la transcription brute d'un message vocal client pour SANDIKA délices : "${rawTranscript}".
-1. Identifie la langue parlée ("Français", "Wolof", ou "Français & Wolof").
-2. Donne la transcription propre en français (frenchTranscript) ET en wolof (wolofTranscript), afin que les deux versions soient parfaitement lisibles.
-3. Réponds aussi à la demande du client en français (assistantReplyFr) et en wolof (assistantReplyWo), et indique les éventuels produits recommandés.`,
-        config: {
-          systemInstruction: ASSISTANT_SYSTEM_INSTRUCTION,
-          responseMimeType: 'application/json',
-          responseSchema: {
-            type: Type.OBJECT,
+      // Étape 2 : Alignement bilingue + réponse rapide via gemini-helium (thinking_level: minimal)
+      const bilingualResult = await generateInteractionWithFallback({
+        input: `Transcription brute d'un vocal client : "${rawTranscript}".
+1. detectedLanguage : "Français", "Wolof" ou "Français & Wolof".
+2. frenchTranscript et wolofTranscript : versions propres.
+3. assistantReplyFr et assistantReplyWo : réponse concise (1-2 phrases) de Nafi.
+4. recommendedProductIds : 1 à 2 IDs exacts du catalogue si pertinent.`,
+        system_instruction: ASSISTANT_SYSTEM_INSTRUCTION,
+        response_format: {
+          type: 'text',
+          mime_type: 'application/json',
+          schema: {
+            type: 'object',
             properties: {
-              detectedLanguage: { type: Type.STRING },
-              frenchTranscript: { type: Type.STRING },
-              wolofTranscript: { type: Type.STRING },
-              assistantReplyFr: { type: Type.STRING },
-              assistantReplyWo: { type: Type.STRING },
+              detectedLanguage: { type: 'string' },
+              frenchTranscript: { type: 'string' },
+              wolofTranscript: { type: 'string' },
+              assistantReplyFr: { type: 'string' },
+              assistantReplyWo: { type: 'string' },
               recommendedProductIds: {
-                type: Type.ARRAY,
-                items: { type: Type.STRING },
+                type: 'array',
+                items: { type: 'string' },
               },
             },
             required: [
@@ -335,7 +376,7 @@ async function startServer() {
         },
       });
 
-      const parsed = JSON.parse((bilingualResult.text ?? '{}').trim() || '{}');
+      const parsed = JSON.parse((bilingualResult.output_text ?? '{}').trim() || '{}');
       res.json({
         originalTranscript: rawTranscript,
         detectedLanguage: parsed.detectedLanguage ?? 'Français & Wolof',
@@ -373,38 +414,45 @@ async function startServer() {
     }
 
     try {
+      const normalizedText = text.trim().slice(0, 600);
+      const cacheKey = `${lang}:${normalizedText}`;
+      const cached = getCachedTts(cacheKey);
+      if (cached) {
+        res.json(cached);
+        return;
+      }
+
       const styleInstruction =
         lang === 'wo'
           ? 'Warm, welcoming Senegalese merchant speaking Wolof clearly and naturally'
           : 'Warm, friendly French-speaking Senegalese fruit merchant at Marché Sandika';
 
-      const ttsResponse = await audioAi.models.generateContent({
+      const ttsInteraction = await audioAi.interactions.create({
         model: 'gemini-3.8-flash-lite-tts',
-        contents: [
+        input: [
           {
-            role: 'user',
-            parts: [
+            type: 'text',
+            text: normalizedText,
+            annotations: [
               {
-                text: text.trim().slice(0, 700),
-                speechMetadata: {
-                  style: styleInstruction,
-                },
+                type: 'speech_metadata',
+                style: styleInstruction,
               },
             ],
           },
         ],
-        config: {
-          responseModalities: ['AUDIO'],
-          speechConfig: {
-            voiceConfig: {
-              prebuiltVoiceConfig: { voiceName: 'Kore' },
+        response_format: { type: 'audio' },
+        generation_config: {
+          speech_config: [
+            {
+              voice: 'Kore',
             },
-          },
+          ],
         },
+        store: false,
       });
 
-      const audioBase64 =
-        ttsResponse.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
+      const audioBase64 = ttsInteraction.output_audio?.data;
 
       if (!audioBase64) {
         res.status(502).json({
@@ -413,10 +461,12 @@ async function startServer() {
         return;
       }
 
-      res.json({
+      const payload = {
         audioBase64,
-        mimeType: 'audio/wav',
-      });
+        mimeType: ttsInteraction.output_audio?.mime_type || 'audio/wav',
+      };
+      setCachedTts(cacheKey, payload);
+      res.json(payload);
     } catch (err) {
       const { status, message: errMsg } = extractGeminiError(err);
       res.status(status).json({ error: errMsg });
@@ -476,10 +526,10 @@ const AUTHORITATIVE_CATALOG_PRICES: Record<
     },
   },
   'bissap-baobab-bouye': {
-    name: 'Baobab (Bouye) & Bissap rouge',
+    name: 'Coffret Saveurs & Noix',
     baseXof: 2500,
     variants: {
-      'duo-750g': { label: 'Duo 750 g', deltaXof: 0 },
+      'duo-750g': { label: '6 douceurs prêtes à manger', deltaXof: 0 },
       'coffret-export-2kg': { label: 'Coffret Export 2 kg', deltaXof: 4000 },
     },
   },
@@ -516,10 +566,10 @@ const AUTHORITATIVE_CATALOG_PRICES: Record<
     },
   },
   'gingembre-citron-sandika': {
-    name: 'Duo Gingembre & Citrons verts',
+    name: 'Coffret Croquant Gingembre & Fruits',
     baseXof: 2500,
     variants: {
-      'duo-1-5kg': { label: 'Duo 1,5 kg', deltaXof: 0 },
+      'duo-1-5kg': { label: '6 assortiments prêts à croquer', deltaXof: 0 },
       'duo-3kg': { label: 'Format Famille 3 kg', deltaXof: 2200 },
     },
   },
@@ -635,10 +685,10 @@ const AUTHORITATIVE_CATALOG_PRICES: Record<
     },
   },
   'amande-senegal': {
-    name: 'Amande',
+    name: 'Coffret Amandes & Fruits Séchés',
     baseXof: 2000,
     variants: {
-      'amande-1kg': { label: '1kg', deltaXof: 0 },
+      'amande-1kg': { label: 'Coffret Dégustation', deltaXof: 0 },
     },
   },
   'arachide-guerte-senegal': {
@@ -649,10 +699,10 @@ const AUTHORITATIVE_CATALOG_PRICES: Record<
     },
   },
   'gateau-coco-sandika': {
-    name: 'Gateau coco',
+    name: 'Coffret Gâteau Coco & Guerté',
     baseXof: 500,
     variants: {
-      'gateau-coco-sachet': { label: 'Le sachet', deltaXof: 0 },
+      'gateau-coco-sachet': { label: 'Coffret Dégustation', deltaXof: 0 },
     },
   },
   'gingembre-frais-sandika': {
@@ -663,17 +713,38 @@ const AUTHORITATIVE_CATALOG_PRICES: Record<
     },
   },
   'bissap-rouge-sandika': {
-    name: 'Bissap',
+    name: 'Coffret Bissap, Dattes & Gâteaux',
     baseXof: 2000,
     variants: {
-      'bissap-1kg': { label: 'Le sachet de 1kg', deltaXof: 0 },
+      'bissap-1kg': { label: '6 douceurs prêtes à manger', deltaXof: 0 },
     },
   },
   'bouye-pulpe-senegal': {
-    name: 'Bouye',
+    name: 'Coffret Douceurs du Terroir',
     baseXof: 1500,
     variants: {
-      'bouye-500g': { label: '500g', deltaXof: 0 },
+      'bouye-500g': { label: '6 douceurs prêtes à manger', deltaXof: 0 },
+    },
+  },
+  'coffret-dakhar-sidem-noix': {
+    name: 'Coffret Dakhar, Sidèm & Noix',
+    baseXof: 3500,
+    variants: {
+      'dakhar-sidem-degustation': { label: '6 douceurs prêtes à manger', deltaXof: 0 },
+    },
+  },
+  'coffret-pause-ataya-coco': {
+    name: 'Coffret Pause Ataya & Coco',
+    baseXof: 3000,
+    variants: {
+      'ataya-coco-partage': { label: '6 douceurs prêtes à manger', deltaXof: 0 },
+    },
+  },
+  'coffret-prestige-cajou-fruits': {
+    name: 'Coffret Prestige Cajou & Fruits',
+    baseXof: 5500,
+    variants: {
+      'prestige-cajou-cadeau': { label: '6 sélections prêtes à offrir', deltaXof: 0 },
     },
   },
   'ndiir-senegal': {
@@ -695,6 +766,20 @@ const AUTHORITATIVE_CATALOG_PRICES: Record<
     baseXof: 2000,
     variants: {
       'cerise-1kg': { label: 'Le panier · env. 1kg', deltaXof: 0 },
+    },
+  },
+  'panier-royal-sandika': {
+    name: 'Panier Royal Teranga',
+    baseXof: 19500,
+    variants: {
+      'royal-10kg': { label: '10 kg environ · 6 à 8 personnes', deltaXof: 0 },
+    },
+  },
+  'panier-gourmand-duos': {
+    name: 'Panier Duo Fruits & Coffret',
+    baseXof: 21500,
+    variants: {
+      'duo-panier-coffret': { label: 'Fruits frais + coffret gourmand', deltaXof: 0 },
     },
   },
 };
@@ -753,8 +838,24 @@ const AUTHORITATIVE_CATALOG_PRICES: Record<
         res.status(400).json({ error: 'Quantité invalide (1 à 10 max).' });
         return;
       }
+      const COFFRET_IDS = new Set([
+        'bissap-baobab-bouye',
+        'coco-trio-senegal',
+        'gingembre-citron-sandika',
+        'coffret-terroir-ndir',
+        'coffret-gourmand-noix',
+        'amande-senegal',
+        'gateau-coco-sandika',
+        'bissap-rouge-sandika',
+        'bouye-pulpe-senegal',
+        'coffret-dakhar-sidem-noix',
+        'coffret-pause-ataya-coco',
+        'coffret-prestige-cajou-fruits',
+      ]);
       const maturitySuffix =
-        typeof rawItem.maturityLabel === 'string' && rawItem.maturityLabel.trim()
+        !COFFRET_IDS.has(rawItem.productId) &&
+        typeof rawItem.maturityLabel === 'string' &&
+        rawItem.maturityLabel.trim()
           ? ` · ${rawItem.maturityLabel.trim().slice(0, 32)}`
           : '';
       resolvedItems.push({

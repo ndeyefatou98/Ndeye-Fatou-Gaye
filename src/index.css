@@ -20,6 +20,13 @@
     scroll-behavior: smooth;
     background-color: #FCFBF8;
     color: #1C1917;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(244, 169, 24, 0.28);
+    color: #163414;
   }
 
   h1, h2, .font-display {
@@ -108,7 +115,60 @@
 }
 
 @layer utilities {
-  /* Fond principal du Hero : lumière dorée diffuse et ivoire apaisé */
+  /* Hero vert forêt profond et structuré */
+  .bg-sandika-hero-dark {
+    background-color: #122E11;
+    background-image:
+      linear-gradient(125deg, #0D220C 0%, #163615 48%, #1E461C 100%);
+  }
+
+  /* Bandeau conseil sauge fraîche et nette */
+  .bg-sandika-sage-ribbon {
+    background-color: #E5F1D4;
+    background-image:
+      linear-gradient(95deg, #DFECCB 0%, #EEF6E2 50%, #DCEAC6 100%);
+  }
+
+  /* Section Diaspora : ivoire solaire avec trame tissée (motif panier Teranga) */
+  .bg-sandika-cream-section {
+    background-color: #F9F5EC;
+    background-image:
+      url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M32 6 L58 32 L32 58 L6 32 Z' fill='none' stroke='%232F681B' stroke-opacity='0.065' stroke-width='1'/%3E%3Ccircle cx='32' cy='32' r='2' fill='%23D48E0D' fill-opacity='0.11'/%3E%3C/svg%3E"),
+      linear-gradient(180deg, #FCFBF7 0%, #F6F0E3 100%);
+  }
+
+  /* Section Le marché du jour : blanc galerie chaleureux pour faire éclater les couleurs des fruits */
+  .bg-sandika-market-section {
+    background-color: #FFFFFF;
+    background-image:
+      url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 12 L68 40 L40 68 L12 40 Z' fill='none' stroke='%232F681B' stroke-opacity='0.032' stroke-width='1'/%3E%3C/svg%3E"),
+      linear-gradient(180deg, #FFFFFF 0%, #FCFAF6 70%, #F6F1E6 100%);
+  }
+
+  /* Page Boutique : blanc cassé architectural + fine trame tissée */
+  .bg-sandika-boutique-section {
+    background-color: #FBF9F4;
+    background-image:
+      url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M36 8 L64 36 L36 64 L8 36 Z' fill='none' stroke='%232F681B' stroke-opacity='0.055' stroke-width='1'/%3E%3Ccircle cx='36' cy='36' r='1.6' fill='%23D48E0D' fill-opacity='0.08'/%3E%3C/svg%3E"),
+      linear-gradient(180deg, #FFFFFF 0%, #F8F4EA 55%, #F2ECDF 100%);
+  }
+
+  /* Pages intérieures (Assistant, Offrir, Tunnel cadeau) */
+  .bg-sandika-page-section {
+    background-color: #FAF7F1;
+    background-image:
+      url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M36 8 L64 36 L36 64 L8 36 Z' fill='none' stroke='%232F681B' stroke-opacity='0.052' stroke-width='1'/%3E%3Ccircle cx='36' cy='36' r='1.6' fill='%23D48E0D' fill-opacity='0.08'/%3E%3C/svg%3E"),
+      linear-gradient(180deg, #FFFFFF 0%, #F8F3E8 50%, #F1EBDC 100%);
+  }
+
+  /* Pied de page vert botanique nocturne */
+  .bg-sandika-footer-dark {
+    background-color: #0F250E;
+    background-image:
+      linear-gradient(180deg, #163414 0%, #10270F 60%, #0B1B0B 100%);
+  }
+
+  /* Fond principal du Hero clair (conservé pour compatibilité) */
   .bg-sandika-hero {
     background-color: #FCFBF8;
     background-image:
@@ -122,13 +182,13 @@
     background-image: linear-gradient(105deg, #E8F2DF 0%, #F4F8EF 52%, #E7F1DE 100%);
   }
 
-  /* Fond galerie du catalogue : albâtre épuré pour valoriser les photographies produits */
+  /* Fond galerie du catalogue */
   .bg-sandika-catalog {
     background-color: #FFFFFF;
     background-image: linear-gradient(180deg, #FCFBF8 0%, #FFFFFF 14%, #FFFFFF 86%, #F9FBF5 100%);
   }
 
-  /* Fond section Diaspora : sauge douce et lumineuse */
+  /* Fond section Diaspora */
   .bg-sandika-teranga {
     background-color: #EDF4E7;
     background-image:
@@ -136,7 +196,7 @@
       linear-gradient(180deg, #EBF3E3 0%, #F4F8EE 55%, #E8F1E0 100%);
   }
 
-  /* Fond pied de page : parchemin chaud */
+  /* Fond pied de page */
   .bg-sandika-footer {
     background-color: #FAF6ED;
     background-image: linear-gradient(180deg, #FFFFFF 0%, #FBF8F0 35%, #F5EFE2 100%);

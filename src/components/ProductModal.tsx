@@ -70,7 +70,7 @@ export function ProductModal({
           type="button"
           onClick={onClose}
           aria-label="Fermer la fiche fruit"
-          className="absolute top-4 right-4 z-10 flex h-10 w-10 cursor-pointer items-center justify-center bg-[#FCFBF8]/95 text-[#1C1917] transition-colors hover:bg-[#1C1917] hover:text-white"
+          className="absolute top-4 right-4 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl bg-white/95 text-[#1C1917] shadow-sm transition-colors hover:bg-[#163414] hover:text-white"
         >
           <X className="h-4 w-4" />
         </button>
@@ -143,10 +143,10 @@ export function ProductModal({
                         key={variant.id}
                         type="button"
                         onClick={() => setSelectedVariantId(variant.id)}
-                        className={`inline-flex min-h-[42px] cursor-pointer items-center gap-2.5 border px-3.5 py-2 text-xs font-medium transition-colors ${
+                        className={`inline-flex h-11 cursor-pointer items-center gap-2.5 rounded-xl border px-4 text-[13px] font-semibold transition-all ${
                           selected
-                            ? 'border-[#1C1917] bg-[#1C1917] text-white'
-                            : 'border-[#D8D2C5] bg-white text-[#1C1917] hover:border-[#1C1917]'
+                            ? 'border-[#163414] bg-[#163414] text-white shadow-xs'
+                            : 'border-[#DDD6C7] bg-white text-[#1C1917] hover:border-[#163414]/50'
                         }`}
                       >
                         <span
@@ -181,7 +181,7 @@ export function ProductModal({
             {/* Quantité et bouton d'ajout */}
             <div className="mt-8 border-t border-[#E6E0D4] pt-6">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 items-center border border-[#D8D2C5] bg-white">
+                <div className="flex h-12 items-center overflow-hidden rounded-xl border border-[#D8D2C5] bg-white">
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
@@ -190,7 +190,7 @@ export function ProductModal({
                   >
                     <Minus className="h-3.5 w-3.5" />
                   </button>
-                  <span className="w-8 text-center text-xs font-semibold tabular-nums text-[#1C1917]">
+                  <span className="w-8 text-center text-sm font-semibold tabular-nums text-[#1C1917]">
                     {quantity}
                   </span>
                   <button
@@ -207,10 +207,10 @@ export function ProductModal({
                   type="button"
                   disabled={product.inStock === false}
                   onClick={handleSubmit}
-                  className={`min-h-[44px] flex-1 px-5 py-2.5 text-xs font-semibold tracking-wide transition-all whitespace-nowrap ${
+                  className={`h-12 flex-1 rounded-xl px-6 text-sm font-semibold whitespace-nowrap transition-all ${
                     product.inStock === false
                       ? 'cursor-not-allowed bg-[#D8D2C5] text-[#6B655D]'
-                      : 'cursor-pointer bg-[#E64815] text-white hover:bg-[#CC3B0D] active:scale-[0.98]'
+                      : 'cursor-pointer bg-[#C4420E] text-white shadow-[0_12px_24px_-10px_rgba(196,66,14,0.52)] hover:bg-[#A63509] active:scale-[0.98]'
                   }`}
                 >
                   {product.inStock === false
@@ -225,7 +225,11 @@ export function ProductModal({
                     isSaved ? 'Retirer des favoris' : 'Enregistrer dans les favoris'
                   }
                   aria-pressed={isSaved}
-                  className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center border border-[#D8D2C5] bg-white text-[#1C1917] transition-colors hover:border-[#1C1917]"
+                  className={`flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-xl border transition-colors ${
+                    isSaved
+                      ? 'border-[#163414] bg-[#EDF4E7] text-[#163414]'
+                      : 'border-[#D8D2C5] bg-white text-[#1C1917] hover:border-[#163414]'
+                  }`}
                 >
                   <Bookmark
                     className="h-4 w-4"

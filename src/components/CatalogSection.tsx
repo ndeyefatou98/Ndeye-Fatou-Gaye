@@ -18,6 +18,7 @@ import {
 import { formatPrice } from '../utils/format';
 import { MaturityChoice } from './HomeMarketSection';
 import { ProductVisual } from './ProductVisual';
+import { BotanicalDecor } from './BotanicalDecor';
 
 type BoutiqueTab =
   | 'Tout'
@@ -40,15 +41,13 @@ interface CatalogSectionProps {
   wishlistIds: string[];
   onToggleWishlist: (productId: string) => void;
   onOpenProduct: (product: Product) => void;
-  onQuickAdd: (product: Product, maturity: MaturityChoice) => void;
+  onQuickAdd: (product: Product, maturity?: MaturityChoice) => void;
   onBackToHome: () => void;
   onComposeGiftBasket: () => void;
   onOpenAssistant: () => void;
 }
 
 const BADGE_HIGHLIGHT_IDS = new Set([
-  'mangue-kent-senegal',
-  'corossol-thies',
   'madd-casamance',
 ]);
 
@@ -170,13 +169,14 @@ export function CatalogSection({
     { id: 'Tout', label: 'Tous' },
     { id: 'Fruits', label: 'Fruits' },
     { id: 'Paniers Diaspora', label: 'Paniers Teranga' },
-    { id: 'Édition Export', label: 'Coffrets diaspora' },
+    { id: 'Édition Export', label: 'Coffrets' },
     { id: 'Favoris', label: `Favoris (${wishlistIds.length})` },
   ];
 
   return (
-    <section id="collections" className="min-h-[80vh] bg-[#FAF6ED] py-10 lg:py-14">
-      <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
+    <section id="collections" className="relative min-h-[80vh] overflow-x-clip bg-sandika-boutique-section py-10 lg:py-14">
+      <BotanicalDecor variant="light" />
+      <div className="relative z-10 mx-auto max-w-[1440px] px-6 lg:px-12">
         {/* Fil d'Ariane + Devise */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <nav
@@ -197,12 +197,12 @@ export function CatalogSection({
           <div
             role="group"
             aria-label="Choisir la devise"
-            className="grid grid-cols-2 rounded-lg border border-[#E7E2D8] bg-white p-1 shadow-2xs"
+            className="grid w-[168px] grid-cols-2 gap-1 rounded-xl border border-[#E5DEC9] bg-white p-1 shadow-2xs"
           >
             <button
               type="button"
               onClick={() => onCurrencyChange('XOF')}
-              className={`inline-flex h-[30px] min-w-[66px] cursor-pointer items-center justify-center rounded-md px-2.5 text-xs font-semibold transition-all whitespace-nowrap ${
+              className={`inline-flex h-8 w-full cursor-pointer items-center justify-center rounded-lg px-2 text-xs font-semibold whitespace-nowrap transition-all ${
                 currency === 'XOF'
                   ? 'bg-[#163414] text-white'
                   : 'text-[#57524C] hover:text-[#1C1917]'
@@ -213,7 +213,7 @@ export function CatalogSection({
             <button
               type="button"
               onClick={() => onCurrencyChange('EUR')}
-              className={`inline-flex h-[30px] min-w-[66px] cursor-pointer items-center justify-center rounded-md px-2.5 text-xs font-semibold transition-all whitespace-nowrap ${
+              className={`inline-flex h-8 w-full cursor-pointer items-center justify-center rounded-lg px-2 text-xs font-semibold whitespace-nowrap transition-all ${
                 currency === 'EUR'
                   ? 'bg-[#163414] text-white'
                   : 'text-[#57524C] hover:text-[#1C1917]'
@@ -278,10 +278,10 @@ export function CatalogSection({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => handleTabClick(tab.id)}
-                  className={`min-h-[38px] cursor-pointer rounded-xl px-4 py-2 text-xs font-semibold transition-all whitespace-nowrap ${
+                  className={`inline-flex h-10 cursor-pointer items-center justify-center rounded-xl px-4 text-[13px] font-semibold whitespace-nowrap transition-all ${
                     isActive
-                      ? 'bg-[#163414] text-white shadow-xs'
-                      : 'border border-[#EAE3D5] bg-white text-[#44403C] hover:border-[#163414]/40 hover:text-[#1C1917]'
+                      ? 'bg-[#163414] text-white shadow-[0_6px_14px_-6px_rgba(22,52,20,0.45)]'
+                      : 'border border-[#E5DEC9] bg-white text-[#44403C] hover:border-[#163414]/40 hover:text-[#1C1917]'
                   }`}
                 >
                   {tab.label}
@@ -291,40 +291,44 @@ export function CatalogSection({
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            {/* Sélecteur Maturité : Immédiate / Progressive */}
-            <div className="inline-flex items-center gap-2 rounded-xl border border-[#EAE3D5] bg-white px-3 py-1.5">
-              <span className="text-[11px] font-medium text-[#57524C]">
-                Maturité :
-              </span>
-              <button
-                type="button"
-                onClick={() => handleGlobalMaturityClick('immediate')}
-                className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                  globalMaturityMode === 'immediate'
-                    ? 'bg-[#DCF0D1] text-[#245614]'
-                    : 'text-[#57524C] hover:text-[#1C1917]'
-                }`}
-              >
-                Immédiate
-              </button>
-              <button
-                type="button"
-                onClick={() => handleGlobalMaturityClick('progressive')}
-                className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                  globalMaturityMode === 'progressive'
-                    ? 'bg-[#DCF0D1] text-[#245614]'
-                    : 'text-[#57524C] hover:text-[#1C1917]'
-                }`}
-              >
-                Progressive
-              </button>
-            </div>
+            {/* Sélecteur Maturité : Immédiate / Progressive (masqué sur les Coffrets) */}
+            {activeTab !== 'Édition Export' && (
+              <div className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#E5DEC9] bg-white pl-3.5 pr-1">
+                <span className="text-xs font-medium text-[#57524C]">
+                  Maturité :
+                </span>
+                <div className="grid w-[204px] grid-cols-2 gap-1">
+                  <button
+                    type="button"
+                    onClick={() => handleGlobalMaturityClick('immediate')}
+                    className={`h-8 w-full cursor-pointer rounded-lg px-2 text-xs font-semibold whitespace-nowrap transition-colors ${
+                      globalMaturityMode === 'immediate'
+                        ? 'bg-[#DCF0D1] text-[#245614]'
+                        : 'text-[#57524C] hover:text-[#1C1917]'
+                    }`}
+                  >
+                    Immédiate
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleGlobalMaturityClick('progressive')}
+                    className={`h-8 w-full cursor-pointer rounded-lg px-2 text-xs font-semibold whitespace-nowrap transition-colors ${
+                      globalMaturityMode === 'progressive'
+                        ? 'bg-[#DCF0D1] text-[#245614]'
+                        : 'text-[#57524C] hover:text-[#1C1917]'
+                    }`}
+                  >
+                    Progressive
+                  </button>
+                </div>
+              </div>
+            )}
 
             <select
               value={sortBy}
               onChange={(e) => onSortChange(e.target.value as SortOption)}
               aria-label="Trier par prix"
-              className="h-[38px] cursor-pointer rounded-xl border border-[#EAE3D5] bg-white px-3.5 text-xs font-semibold text-[#1C1917] focus:border-[#3B7A21] focus:outline-none"
+              className="h-10 cursor-pointer rounded-xl border border-[#E5DEC9] bg-white px-3.5 text-[13px] font-semibold text-[#1C1917] focus:border-[#3B7A21] focus:outline-none"
             >
               <option value="featured">Trier par : Sélection</option>
               <option value="price-asc">Trier par : Prix croissant</option>
@@ -353,29 +357,29 @@ export function CatalogSection({
             <button
               type="button"
               onClick={onComposeGiftBasket}
-              className="inline-flex min-h-[44px] w-fit shrink-0 cursor-pointer items-center justify-center rounded-lg bg-[#C4420E] px-5 py-2.5 text-center text-xs font-semibold text-white shadow-[0_10px_22px_-8px_rgba(196,66,14,0.48)] transition-all hover:bg-[#A63509] active:scale-[0.98]"
+              className="inline-flex h-11 w-fit shrink-0 cursor-pointer items-center justify-center rounded-xl bg-[#C4420E] px-6 text-center text-[13px] font-semibold text-white shadow-[0_12px_24px_-8px_rgba(196,66,14,0.48)] whitespace-nowrap transition-all hover:-translate-y-0.5 hover:bg-[#A63509] active:scale-[0.98]"
             >
               Composer un panier cadeau
             </button>
           </div>
 
           <div className="flex flex-col items-center justify-center rounded-2xl border border-[#E7E2D8] bg-white p-6 text-center lg:col-span-4">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E3F1D8] text-[#2F681B]">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E3F1D8] text-[#2F681B]">
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
             </span>
             <h3 className="mt-3 font-sans text-base font-bold text-[#1C1917]">
               Une question ?
             </h3>
-            <p className="mt-1 max-w-xs text-xs leading-relaxed text-[#57524C]">
+            <p className="mt-1 max-w-xs text-[13px] leading-relaxed text-[#57524C]">
               Besoin d’un conseil en français ou wolof ? Notre équipe vous
               répond.
             </p>
             <button
               type="button"
               onClick={onOpenAssistant}
-              className="mt-4 inline-flex min-h-[38px] w-full max-w-[220px] cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#4E8F24] bg-white px-4 py-2 text-xs font-semibold text-[#2F681B] transition-colors hover:bg-[#EDF4E3]"
+              className="mt-4 inline-flex h-11 w-full max-w-[230px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#3B7A21]/50 bg-white px-5 text-[13px] font-semibold text-[#163414] whitespace-nowrap transition-colors hover:border-[#163414] hover:bg-[#EDF4E3]"
             >
-              <Headphones className="h-3.5 w-3.5" aria-hidden="true" />
+              <Headphones className="h-4 w-4 text-[#2F681B]" aria-hidden="true" />
               <span>Assistant FR / WO</span>
             </button>
           </div>
@@ -414,6 +418,7 @@ export function CatalogSection({
           >
             {displayedProducts.map((product, idx) => {
               const isSaved = wishlistIds.includes(product.id);
+              const isCoffret = product.category === 'Édition Export';
               const selectedMaturity = getMaturity(product.id);
               const showBadge =
                 product.inStock === false ||
@@ -493,49 +498,55 @@ export function CatalogSection({
                         {weightDisplay}
                       </p>
 
-                      {/* Sélecteur Votre maturité */}
-                      <div className="mt-3.5">
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#57524C]">
-                          Votre maturité
+                      {/* Sélecteur Votre maturité (masqué pour les Coffrets prêts à déguster) */}
+                      {isCoffret ? (
+                        <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-[#57524C]">
+                          {product.shortDescription}
                         </p>
-                        <div
-                          role="group"
-                          aria-label={`Maturité souhaitée pour ${product.name}`}
-                          className="mt-1.5 flex flex-wrap items-center gap-1.5"
-                        >
-                          {(
-                            ["À manger aujourd'hui", 'Dans 3 jours'] as const
-                          ).map((choice) => {
-                            const isSelected = selectedMaturity === choice;
-                            return (
-                              <button
-                                key={choice}
-                                type="button"
-                                aria-pressed={isSelected}
-                                onClick={() =>
-                                  setProductMaturity(product.id, choice)
-                                }
-                                className={`cursor-pointer rounded-md border px-2 py-1 text-[10.5px] transition-colors whitespace-nowrap ${
-                                  isSelected
-                                    ? 'border-[#BED9AE] bg-[#DCF0D1] font-semibold text-[#245614]'
-                                    : 'border-[#E6E0D4] bg-white font-medium text-[#57524C] hover:border-[#C5BFB2] hover:text-[#1C1917]'
-                                }`}
-                              >
-                                {choice}
-                              </button>
-                            );
-                          })}
+                      ) : (
+                        <div className="mt-3.5">
+                          <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#57524C]">
+                            Votre maturité
+                          </p>
+                          <div
+                            role="group"
+                            aria-label={`Maturité souhaitée pour ${product.name}`}
+                            className="mt-1.5 flex flex-wrap items-center gap-1.5"
+                          >
+                            {(
+                              ["À manger aujourd'hui", 'Dans 3 jours'] as const
+                            ).map((choice) => {
+                              const isSelected = selectedMaturity === choice;
+                              return (
+                                <button
+                                  key={choice}
+                                  type="button"
+                                  aria-pressed={isSelected}
+                                  onClick={() =>
+                                    setProductMaturity(product.id, choice)
+                                  }
+                                  className={`h-8 cursor-pointer rounded-lg border px-2.5 text-[11px] whitespace-nowrap transition-colors ${
+                                    isSelected
+                                      ? 'border-[#B4D3A0] bg-[#E0F0D5] font-semibold text-[#1F4E11]'
+                                      : 'border-[#E6E0D4] bg-[#FCFBF8] font-medium text-[#57524C] hover:border-[#C5BFB2] hover:bg-white hover:text-[#1C1917]'
+                                  }`}
+                                >
+                                  {choice}
+                                </button>
+                              );
+                            })}
+                          </div>
                         </div>
-                      </div>
+                      )}
                     </div>
 
                     {/* Prix & Bouton + */}
-                    <div className="mt-4 flex items-end justify-between pt-2">
+                    <div className="mt-4 flex items-end justify-between border-t border-[#F2EDE3] pt-3">
                       <div>
-                        <span className="block text-base font-extrabold tabular-nums text-[#1C1917]">
+                        <span className="block text-[17px] font-extrabold tracking-tight tabular-nums text-[#1C1917]">
                           {formatPrice(product.priceXof, currency)}
                         </span>
-                        <span className="block text-[11px] font-medium tabular-nums text-[#57524C]">
+                        <span className="block text-[11.5px] font-medium tabular-nums text-[#6B655D]">
                           ≈ {formatPrice(product.priceXof, secondaryCurrency)}
                         </span>
                       </div>
@@ -543,19 +554,26 @@ export function CatalogSection({
                       <button
                         type="button"
                         disabled={product.inStock === false}
-                        onClick={() => onQuickAdd(product, selectedMaturity)}
+                        onClick={() =>
+                          onQuickAdd(
+                            product,
+                            isCoffret ? undefined : selectedMaturity,
+                          )
+                        }
                         aria-label={
                           product.inStock === false
                             ? `${product.name} épuisé aujourd’hui`
-                            : `Ajouter ${product.name} (${selectedMaturity}) au panier`
+                            : isCoffret
+                              ? `Ajouter ${product.name} au panier`
+                              : `Ajouter ${product.name} (${selectedMaturity}) au panier`
                         }
-                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white transition-all duration-200 ${
+                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white transition-all duration-200 ${
                           product.inStock === false
                             ? 'cursor-not-allowed bg-[#D8D2C5] text-[#6B655D]'
-                            : 'cursor-pointer bg-[#FF4D00] shadow-[0_8px_18px_-6px_rgba(255,77,0,0.55)] hover:scale-105 hover:bg-[#E04300] active:scale-95'
+                            : 'cursor-pointer bg-[#C9420D] shadow-[0_8px_18px_-6px_rgba(201,66,13,0.5)] hover:scale-105 hover:bg-[#AA3508] active:scale-95'
                         }`}
                       >
-                        <Plus className="h-4 w-4" aria-hidden="true" />
+                        <Plus className="h-[18px] w-[18px]" aria-hidden="true" />
                       </button>
                     </div>
                   </div>

@@ -16,6 +16,7 @@ import {
 } from '../types/shop';
 import { buildWhatsAppTrackingUrl, formatPrice } from '../utils/format';
 import { ProductVisual } from './ProductVisual';
+import { BotanicalDecor } from './BotanicalDecor';
 
 interface AssistantPageProps {
   products: Product[];
@@ -159,6 +160,7 @@ export function AssistantPage({
   const textInputRef = useRef<HTMLInputElement | null>(null);
   const activeAudioRef = useRef<HTMLAudioElement | null>(null);
   const threadBottomRef = useRef<HTMLDivElement | null>(null);
+  const ttsCacheRef = useRef<Map<string, string>>(new Map());
 
   useEffect(() => {
     setPreferredLang(initialLang);
@@ -238,6 +240,29 @@ export function AssistantPage({
       preferredLang === 'wo' && msg.wolofText ? msg.wolofText : msg.frenchText;
     if (!spokenText.trim()) return;
 
+    const cacheKey = `${preferredLang}:${spokenText.trim()}`;
+    const cachedDataUrl = ttsCacheRef.current.get(cacheKey);
+    if (cachedDataUrl) {
+      const audio = new Audio(cachedDataUrl);
+      activeAudioRef.current = audio;
+      setPlayingMessageId(msg.id);
+      audio.onended = () => {
+        setPlayingMessageId(null);
+        activeAudioRef.current = null;
+      };
+      audio.onerror = () => {
+        setPlayingMessageId(null);
+        activeAudioRef.current = null;
+        ttsCacheRef.current.delete(cacheKey);
+      };
+      try {
+        await audio.play();
+      } catch {
+        setPlayingMessageId(null);
+      }
+      return;
+    }
+
     setLoadingAudioId(msg.id);
     try {
       const res = await fetch('/api/tts', {
@@ -250,9 +275,9 @@ export function AssistantPage({
         throw new Error(data.error || 'Lecture audio indisponible.');
       }
 
-      const audio = new Audio(
-        `data:${data.mimeType || 'audio/wav'};base64,${data.audioBase64}`,
-      );
+      const dataUrl = `data:${data.mimeType || 'audio/wav'};base64,${data.audioBase64}`;
+      ttsCacheRef.current.set(cacheKey, dataUrl);
+      const audio = new Audio(dataUrl);
       activeAudioRef.current = audio;
       setPlayingMessageId(msg.id);
       audio.onended = () => {
@@ -556,8 +581,9 @@ export function AssistantPage({
   const langLabel = preferredLang === 'wo' ? 'Wólof' : 'Français';
 
   return (
-    <section className="bg-[#FAF8F2] pt-8 pb-20 lg:pt-10 lg:pb-24">
-      <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
+    <section className="relative min-h-[82vh] overflow-x-clip bg-sandika-page-section pt-8 pb-20 lg:pt-10 lg:pb-24">
+      <BotanicalDecor variant="light" />
+      <div className="relative z-10 mx-auto max-w-[1440px] px-6 lg:px-12">
         {/* Fil d’Ariane */}
         <nav
           aria-label="Fil d’Ariane"
@@ -605,12 +631,12 @@ export function AssistantPage({
                 et les besoins de vos proches.
               </p>
 
-              <div className="mt-6 space-y-3">
+              <div className="mt-6 space-y-2.5">
                 <button
                   type="button"
                   disabled={isLoading || isRecording}
                   onClick={handleSidebarChooseBasket}
-                  className="flex min-h-[48px] w-full cursor-pointer items-center justify-center rounded-xl border border-[#DCE7D2] bg-white px-4 py-3 text-[13px] font-semibold text-[#1C1917] transition-all hover:border-[#3D7A1C] hover:bg-[#FAFDF7] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex h-11 w-full cursor-pointer items-center justify-center rounded-xl border border-[#DCE7D2] bg-white px-4 text-[13px] font-semibold text-[#1C1917] shadow-[0_2px_6px_-4px_rgba(22,52,20,0.1)] transition-all hover:border-[#3D7A1C] hover:bg-[#FAFDF7] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   Choisir un panier
                 </button>
@@ -619,7 +645,7 @@ export function AssistantPage({
                   type="button"
                   disabled={isLoading || isRecording}
                   onClick={handleSidebarMaturity}
-                  className="flex min-h-[48px] w-full cursor-pointer items-center justify-center rounded-xl border border-[#DCE7D2] bg-white px-4 py-3 text-[13px] font-semibold text-[#1C1917] transition-all hover:border-[#3D7A1C] hover:bg-[#FAFDF7] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex h-11 w-full cursor-pointer items-center justify-center rounded-xl border border-[#DCE7D2] bg-white px-4 text-[13px] font-semibold text-[#1C1917] shadow-[0_2px_6px_-4px_rgba(22,52,20,0.1)] transition-all hover:border-[#3D7A1C] hover:bg-[#FAFDF7] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   Conseils de maturité
                 </button>
@@ -628,7 +654,7 @@ export function AssistantPage({
                   type="button"
                   disabled={isLoading || isRecording}
                   onClick={handleSidebarTracking}
-                  className="flex min-h-[48px] w-full cursor-pointer items-center justify-center rounded-xl border border-[#DCE7D2] bg-white px-4 py-3 text-[13px] font-semibold text-[#1C1917] transition-all hover:border-[#3D7A1C] hover:bg-[#FAFDF7] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex h-11 w-full cursor-pointer items-center justify-center rounded-xl border border-[#DCE7D2] bg-white px-4 text-[13px] font-semibold text-[#1C1917] shadow-[0_2px_6px_-4px_rgba(22,52,20,0.1)] transition-all hover:border-[#3D7A1C] hover:bg-[#FAFDF7] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   Suivre ma commande
                 </button>
@@ -642,7 +668,7 @@ export function AssistantPage({
                 href={buildWhatsAppTrackingUrl(lastOrder?.orderNumber)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 flex min-h-[46px] w-full items-center justify-center rounded-xl border border-[#DCE7D2] bg-white px-4 py-2.5 text-[13px] font-semibold text-[#1C1917] transition-all hover:border-[#193B17] hover:bg-[#FAFDF7]"
+                className="mt-3.5 flex h-11 w-full items-center justify-center rounded-xl border border-[#163414]/25 bg-white px-4 text-[13px] font-semibold text-[#163414] transition-all hover:border-[#163414] hover:bg-[#FAFDF7]"
               >
                 Parler à une personne
               </a>
@@ -663,19 +689,19 @@ export function AssistantPage({
                   </p>
                 </div>
 
-                {/* Sélecteur de langue Français / Wólof */}
+                {/* Sélecteur de langue Français / Wólof (largeur strictement égale) */}
                 <div
                   role="group"
                   aria-label="Choix de la langue de l’assistant"
-                  className="inline-flex items-center gap-1 rounded-xl border border-[#E4EAD8] bg-[#F3F5EE] p-1"
+                  className="grid w-[212px] grid-cols-2 gap-1 rounded-xl border border-[#DCE5D0] bg-[#EEF3E7] p-1"
                 >
                   <button
                     type="button"
                     onClick={() => setPreferredLang('fr')}
-                    className={`h-9 cursor-pointer rounded-lg px-4 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                    className={`h-9 w-full cursor-pointer rounded-lg px-3 text-xs font-semibold whitespace-nowrap transition-colors ${
                       preferredLang === 'fr'
-                        ? 'bg-[#163414] text-white'
-                        : 'text-[#1C1917] hover:bg-white/70'
+                        ? 'bg-[#163414] text-white shadow-2xs'
+                        : 'text-[#1C1917] hover:bg-white/75'
                     }`}
                   >
                     Français
@@ -683,10 +709,10 @@ export function AssistantPage({
                   <button
                     type="button"
                     onClick={() => setPreferredLang('wo')}
-                    className={`h-9 cursor-pointer rounded-lg px-4 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                    className={`h-9 w-full cursor-pointer rounded-lg px-3 text-xs font-semibold whitespace-nowrap transition-colors ${
                       preferredLang === 'wo'
-                        ? 'bg-[#163414] text-white'
-                        : 'text-[#1C1917] hover:bg-white/70'
+                        ? 'bg-[#163414] text-white shadow-2xs'
+                        : 'text-[#1C1917] hover:bg-white/75'
                     }`}
                   >
                     Wólof
@@ -699,15 +725,15 @@ export function AssistantPage({
                 <div
                   role="group"
                   aria-label="Mode d’interaction"
-                  className="inline-flex items-center gap-1 rounded-xl border border-[#E4EAD8] bg-[#F3F5EE] p-1"
+                  className="grid w-[212px] grid-cols-2 gap-1 rounded-xl border border-[#DCE5D0] bg-[#EEF3E7] p-1"
                 >
                   <button
                     type="button"
                     onClick={() => setMode('text')}
-                    className={`h-9 cursor-pointer rounded-lg px-4 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                    className={`h-9 w-full cursor-pointer rounded-lg px-3 text-xs font-semibold whitespace-nowrap transition-colors ${
                       mode === 'text'
-                        ? 'bg-[#163414] text-white'
-                        : 'text-[#1C1917] hover:bg-white/70'
+                        ? 'bg-[#163414] text-white shadow-2xs'
+                        : 'text-[#1C1917] hover:bg-white/75'
                     }`}
                   >
                     Texte
@@ -715,13 +741,13 @@ export function AssistantPage({
                   <button
                     type="button"
                     onClick={() => setMode('audio')}
-                    className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg px-4 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                    className={`inline-flex h-9 w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg px-3 text-xs font-semibold whitespace-nowrap transition-colors ${
                       mode === 'audio'
-                        ? 'bg-[#163414] text-white'
-                        : 'text-[#1C1917] hover:bg-white/70'
+                        ? 'bg-[#163414] text-white shadow-2xs'
+                        : 'text-[#1C1917] hover:bg-white/75'
                     }`}
                   >
-                    <Mic className="h-3.5 w-3.5" aria-hidden="true" />
+                    <Mic className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     <span>Audio</span>
                   </button>
                 </div>
@@ -924,7 +950,7 @@ export function AssistantPage({
                                   onClick={() =>
                                     handleViewRecommendedProduct(product)
                                   }
-                                  className="mt-3 inline-flex h-10 cursor-pointer items-center justify-center rounded-xl bg-[#B8320A] px-5 text-xs font-semibold text-white transition-colors hover:bg-[#9E2A08]"
+                                  className="mt-3 inline-flex h-11 cursor-pointer items-center justify-center rounded-xl bg-[#C4420E] px-6 text-[13px] font-semibold text-white shadow-[0_8px_18px_-8px_rgba(196,66,14,0.45)] transition-all hover:bg-[#A63509]"
                                 >
                                   Voir{' '}
                                   {product.id === 'panier-teranga-soleil'
@@ -1014,10 +1040,10 @@ export function AssistantPage({
                   type="button"
                   disabled={isLoading}
                   onClick={() => void handleToggleRecording()}
-                  className={`inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl px-5 text-xs font-semibold text-white shadow-sm transition-all whitespace-nowrap disabled:opacity-60 ${
+                  className={`inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl px-6 text-[13px] font-semibold text-white shadow-sm whitespace-nowrap transition-all disabled:opacity-60 ${
                     isRecording
                       ? 'bg-[#991B1B] hover:bg-[#7F1D1D]'
-                      : 'bg-[#B8320A] hover:bg-[#9E2A08]'
+                      : 'bg-[#C4420E] hover:bg-[#A63509]'
                   }`}
                 >
                   {isRecording ? (
@@ -1056,7 +1082,7 @@ export function AssistantPage({
                 <button
                   type="submit"
                   disabled={isLoading || isRecording || !input.trim()}
-                  className="inline-flex h-10 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-[#B8320A] px-5 text-xs font-semibold text-white transition-colors hover:bg-[#9E2A08] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex h-10 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-[#C4420E] px-6 text-[13px] font-semibold text-white transition-colors hover:bg-[#A63509] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Envoyer
                 </button>

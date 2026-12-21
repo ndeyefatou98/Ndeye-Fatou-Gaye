@@ -1,35 +1,36 @@
-import boutiqueAmandeImg from '../assets/images/boutique_amande.jpg';
 import boutiqueAnanasImg from '../assets/images/boutique_ananas.jpg';
 import boutiqueArachideImg from '../assets/images/boutique_arachide.jpg';
 import boutiqueBaobabImg from '../assets/images/boutique_baobab.jpg';
-import boutiqueBissapImg from '../assets/images/boutique_bissap.jpg';
-import boutiqueBouyeImg from '../assets/images/boutique_bouye.jpg';
 import boutiqueCeriseImg from '../assets/images/boutique_cerise.jpg';
 import boutiqueCocoImg from '../assets/images/boutique_coco.jpg';
 import boutiqueDankImg from '../assets/images/boutique_dank.jpg';
 import boutiqueDarkasseImg from '../assets/images/boutique_darkasse.jpg';
-import boutiqueGateauCocoImg from '../assets/images/boutique_gateau_coco.jpg';
 import boutiqueGingembreImg from '../assets/images/boutique_gingembre.jpg';
 import boutiqueNdiirImg from '../assets/images/boutique_ndiir.jpg';
 import catCueillettesImg from '../assets/images/cat_cueillettes_sauvages_1796821963644.jpg';
-import catExportImg from '../assets/images/cat_edition_export_1796821964664.jpg';
 import catFruitsFraisImg from '../assets/images/cat_fruits_frais_1796821963766.jpg';
-import catPaniersDiasporaImg from '../assets/images/cat_paniers_diaspora_1796821964191.jpg';
+import coffretAmandeTerroirImg from '../assets/images/coffret_amande_terroir_1797799481542.jpg';
+import coffretBissapDattesImg from '../assets/images/coffret_bissap_dattes_1797799868658.jpg';
+import coffretCocoTrioImg from '../assets/images/coffret_coco_trio_1797799481038.jpg';
+import coffretCroquantFruitsImg from '../assets/images/coffret_croquant_fruits_1797799868127.jpg';
+import coffretDakharSidemNoixImg from '../assets/images/coffret_dakhar_sidem_noix_1797800158938.jpg';
+import coffretGateauCocoImg from '../assets/images/coffret_gateau_coco_1797799481098.jpg';
 import coffretGourmandNoixImg from '../assets/images/coffret_gourmand_noix_1797600108412.jpg';
+import coffretPauseAtayaCocoImg from '../assets/images/coffret_pause_ataya_coco_1797800158003.jpg';
+import coffretPrestigeCajouFruitsImg from '../assets/images/coffret_prestige_cajou_fruits_1797800158084.jpg';
+import coffretPrestigeDouceursImg from '../assets/images/coffret_prestige_douceurs_1797799868087.jpg';
+import coffretSaveursNoixImg from '../assets/images/coffret_saveurs_noix_1797799866266.jpg';
 import coffretTerroirNdirImg from '../assets/images/coffret_terroir_ndir_1797600106862.jpg';
-import fruitBissapBouyeImg from '../assets/images/fruit_bissap_bouye_1796899012662.jpg';
-import fruitCorossolThiesImg from '../assets/images/fruit_corossol_thies_1797599761420.jpg';
-import fruitGingembreCitronsImg from '../assets/images/fruit_gingembre_citrons_1796899013034.jpg';
-import fruitGoyaveRoseImg from '../assets/images/fruit_goyave_rose_1796899010186.jpg';
-import fruitMangueKentImg from '../assets/images/fruit_mangue_kent_1796738198123.jpg';
 import fruitPanierTerangaImg from '../assets/images/fruit_panier_teranga_1796738199556.jpg';
-import fruitPapayeLocaleImg from '../assets/images/fruit_papaye_locale_1797598406688.jpg';
 import heroSandikaHarvestImg from '../assets/images/hero_sandika_harvest_1796738198439.jpg';
+import maddCasamanceCleanImg from '../assets/images/madd_casamance_clean_1797846836145.jpg';
 import panierFamilleGenereuxImg from '../assets/images/panier_famille_genereux_1797600106992.jpg';
+import panierGourmandDuosImg from '../assets/images/panier_gourmand_duos_1797801459666.jpg';
 import panierJusVitaliteImg from '../assets/images/panier_jus_vitalite_1796824752816.jpg';
 import panierNdiambourImg from '../assets/images/panier_ndiambour_decouverte_1796824751469.jpg';
 import panierPrestigeMamanImg from '../assets/images/panier_prestige_maman_1796824751019.jpg';
-import panierSaveursSauvagesImg from '../assets/images/panier_saveurs_sauvages_1796824751672.jpg';
+import panierRoyalSandikaImg from '../assets/images/panier_royal_sandika_1797801457891.jpg';
+import panierTerroirLuxeImg from '../assets/images/panier_terroir_luxe_1797848562083.jpg';
 import panierVitaminesSoleilImg from '../assets/images/panier_vitamines_soleil_1797600106476.jpg';
 import { Product, ProductCategory } from '../types/shop';
 
@@ -56,9 +57,9 @@ export const PRODUCTS: Product[] = [
       'Cueillies à maturité sur l’arbre dans les vergers de Casamance et des Niayes, nos mangues Kent arrivent dès l’aube au marché Sandika de Pikine. Chair fondante sans fibres et parfum intense.',
     harvestWindow: 'Mai — Août (Arrivages quotidiens)',
     packingDetails: 'Caisse ventilée 2 kg ou 5 kg triée à la main',
-    imageSrc: fruitMangueKentImg,
+    imageSrc: '/assets/aistudio/image_ad4d6464.png',
     imageAlt:
-      'Mangues Kent du Sénégal rouges et dorées avec demi-mangue fraîchement coupée',
+      'Mangues Kent mûres du Sénégal rouges et dorées avec demi-mangue coupée en dés juteux et feuilles fraîches',
     variants: [
       {
         id: 'lot-2kg',
@@ -90,8 +91,8 @@ export const PRODUCTS: Product[] = [
       'Cultivé sans traitement dans la région de Thiès, le corossol séduit par sa chair blanche onctueuse, légèrement acidulée, parfaite nature ou en jus frais.',
     harvestWindow: 'Toute l’année',
     packingDetails: 'Protection individuelle antichoc en papier kraft',
-    imageSrc: fruitCorossolThiesImg,
-    imageAlt: 'Corossol vert frais entier et coupé en deux montrant sa chair blanche crémeuse',
+    imageSrc: '/assets/aistudio/image_07097519.png',
+    imageAlt: 'Corossol vert frais entier et coupé en deux révélant sa pulpe blanche crémeuse',
     variants: [
       {
         id: 'piece-1kg',
@@ -123,9 +124,9 @@ export const PRODUCTS: Product[] = [
       'Venu directement des forêts de Casamance, le Madd est l’un des fruits les plus demandés au marché Sandika de Pikine. Gousses lourdes et juteuses, prêtes à savourer.',
     harvestWindow: 'Avril — Août',
     packingDetails: 'Sachet alimentaire scellé + sel-piment en option',
-    imageSrc: '/assets/aistudio/image_b357f187.png',
+    imageSrc: maddCasamanceCleanImg,
     imageAlt:
-      'Madd de Casamance entier et ouvert montrant la pulpe dorée',
+      'Madd de Casamance entier et ouvert montrant sa pulpe dorée orangée',
     variants: [
       {
         id: 'sachet-1kg',
@@ -247,25 +248,25 @@ export const PRODUCTS: Product[] = [
   {
     id: 'bissap-baobab-bouye',
     slug: 'bissap-baobab-bouye',
-    name: 'Baobab (Bouye) & Bissap rouge',
-    wolofName: 'Buy ak Bisaab bu xonq',
+    name: 'Coffret Saveurs & Noix',
+    wolofName: 'Kofre u Buy, Bisaab ak Gerte',
     category: 'Édition Export',
-    origin: 'Louga · Kaolack',
-    seasonText: 'Sélectionné',
+    origin: 'Louga · Kaolack · Dakar',
+    seasonText: 'Prêt à déguster',
     priceXof: 2500,
-    statusText: 'Sélectionné',
-    shortDescription: 'Le duo · 750g · Calices et pulpe naturelle',
+    statusText: 'Prêt à déguster',
+    shortDescription: 'Amandes, cajou, gâteau guerté, mangues séchées, bissap confit & bouye',
     story:
-      'Calices d’hibiscus rouge vif et pains de singe (bouye) soigneusement triés et séchés au soleil pour préparer des jus maison authentiques ou voyager facilement vers la diaspora.',
+      'Un coffret prêt à savourer à tout moment : amandes et noix de cajou grillées, gâteau guerté caramélisé, lamelles de mangues séchées, pétales de bissap confits et cubes de bouye fondants.',
     harvestWindow: 'Disponible toute l’année',
-    packingDetails: 'Sachets kraft alimentaires hermétiques',
-    imageSrc: fruitBissapBouyeImg,
-    imageAlt: 'Calices rouges de bissap séchés en panier tressé et gousses de baobab bouye',
+    packingDetails: 'Coffret kraft compartimenté prêt à offrir',
+    imageSrc: coffretSaveursNoixImg,
+    imageAlt: 'Coffret kraft compartimenté prêt à manger garni d’amandes grillées, noix de cajou, gâteau guerté, mangues séchées, bissap confit et cubes de bouye',
     variants: [
       {
         id: 'duo-750g',
-        label: 'Duo 750 g',
-        weightLabel: '500 g Bissap + 250 g Bouye',
+        label: 'Coffret Dégustation',
+        weightLabel: '6 douceurs prêtes à manger',
         swatchHex: '#9C1D35',
       },
       {
@@ -359,7 +360,7 @@ export const PRODUCTS: Product[] = [
       'Cueillies à la rosée dans les vergers de Sangalkam, nos goyaves roses embaument tout le panier dès l’ouverture. Idéales fraîches ou en jus vitaminé.',
     harvestWindow: 'Novembre — Mars',
     packingDetails: 'Barquette aérée de 1 kg ou 2 kg',
-    imageSrc: fruitGoyaveRoseImg,
+    imageSrc: '/assets/aistudio/image_13b6d23f.png',
     imageAlt: 'Goyaves roses fraîches entières et coupées montrant leur chair rose parfumée',
     variants: [
       {
@@ -392,9 +393,9 @@ export const PRODUCTS: Product[] = [
       'Lamelles de noix de coco croquantes délicatement enrobées selon trois recettes sénégalaises irrésistibles : douceur au lait (Coco Lait), caractère épicé (Coco Gingembre) et fraîcheur végétale (Coco Menthe).',
     harvestWindow: 'Disponible toute l’année',
     packingDetails: '3 sachets scellés (Lait, Gingembre, Menthe)',
-    imageSrc: '/assets/aistudio/coco_mew_173cb46d.jpg',
+    imageSrc: coffretCocoTrioImg,
     imageAlt:
-      'Sachets artisanaux de Coco Lait, Coco Gingembre et Coco Menthe sur plateau tressé',
+      'Coffret kraft compartimenté garni de lamelles de coco lait, coco gingembre et coco menthe avec menthe fraîche',
     variants: [
       {
         id: 'trio-3-sachets',
@@ -414,25 +415,25 @@ export const PRODUCTS: Product[] = [
   {
     id: 'gingembre-citron-sandika',
     slug: 'gingembre-citron-sandika',
-    name: 'Duo Gingembre & Citrons verts',
-    wolofName: 'Jinjer ak Limoŋ bu vert',
+    name: 'Coffret Croquant Gingembre & Fruits',
+    wolofName: 'Kofre u Jinjer ak Meññeef',
     category: 'Édition Export',
-    origin: 'Casamance · Niayes',
-    seasonText: 'Prêt à savourer',
+    origin: 'Casamance · Dakar',
+    seasonText: 'Prêt à déguster',
     priceXof: 2500,
-    statusText: 'Prêt à savourer',
-    shortDescription: 'Le duo · 1,5kg · Pour jus gnamakoudji maison',
+    statusText: 'Prêt à déguster',
+    shortDescription: 'Gingembre confit, ananas séché, coco toasté, cajou, figues & gâteau guerté',
     story:
-      'Gingembre frais bien corsé associé aux citrons verts juteux de Casamance : l’indispensable du marché Sandika pour vos jus gnamakoudji maison.',
+      'Un coffret croquant et énergisant prêt à croquer dès l’ouverture : lamelles de gingembre confit, rondelles d’ananas séché, copeaux de coco dorés, noix de cajou grillées, figues moelleuses et gâteau guerté caramélisé.',
     harvestWindow: 'Toute l’année',
-    packingDetails: 'Sachet kraft double 1 kg citrons + 500 g gingembre',
-    imageSrc: fruitGingembreCitronsImg,
-    imageAlt: 'Racines de gingembre frais et citrons verts juteux coupés en deux',
+    packingDetails: 'Coffret kraft compartimenté hermétique',
+    imageSrc: coffretCroquantFruitsImg,
+    imageAlt: 'Coffret kraft compartimenté garni de gingembre confit, ananas séché, copeaux de coco toasté, noix de cajou, figues et gâteau guerté',
     variants: [
       {
         id: 'duo-1-5kg',
-        label: 'Duo 1,5 kg',
-        weightLabel: '1 kg citrons + 500 g gingembre',
+        label: 'Coffret Croquant',
+        weightLabel: '6 assortiments prêts à croquer',
         swatchHex: '#3B7A21',
       },
       {
@@ -527,9 +528,9 @@ export const PRODUCTS: Product[] = [
       'Le panier préféré des amoureux des fruits authentiques du Sénégal : ditakh vert du Cayor, gousses de madd de Casamance, tamarin sucré du Saloum et pains de singe (bouye).',
     harvestWindow: 'Selon arrivages de saison',
     packingDetails: 'Panier tressé 4,5 kg avec sachets séparés + sel-piment',
-    imageSrc: panierSaveursSauvagesImg,
+    imageSrc: panierTerroirLuxeImg,
     imageAlt:
-      'Panier tressé garni de ditakh verts ouverts, madd de Casamance, tamarin dakhar et fruits de baobab bouye',
+      'Panier tressé lumineux garni de madd de Casamance, ditakh verts, tamarin dakhar, bouye et fleurs de bissap',
     variants: [
       {
         id: 'sauvage-4-5kg',
@@ -629,8 +630,8 @@ export const PRODUCTS: Product[] = [
       'Cueillie à belle maturité dans la zone des Niayes, notre papaye locale Solo offre une chair rouge-corail généreuse, parfumée et très digeste, prête dès le petit-déjeuner.',
     harvestWindow: 'Toute l’année',
     packingDetails: 'Protection papier kraft antichoc à l’unité',
-    imageSrc: fruitPapayeLocaleImg,
-    imageAlt: 'Papayes locales fraîches du Sénégal entières et coupées montrant leur chair corail',
+    imageSrc: '/assets/aistudio/image_dc455a74.png',
+    imageAlt: 'Papaye locale mûre entière, coupée en deux et en tranches orange vif sur bois avec feuilles fraîches',
     variants: [
       {
         id: 'papaye-1-5kg',
@@ -884,20 +885,20 @@ export const PRODUCTS: Product[] = [
   {
     id: 'amande-senegal',
     slug: 'amande-senegal',
-    name: 'Amande',
-    wolofName: 'Amandes grillées',
+    name: 'Coffret Amandes & Fruits Séchés',
+    wolofName: 'Kofre u Amandes ak Sidém',
     category: 'Édition Export',
     origin: 'Dakar · Sénégal',
-    seasonText: 'Sélection croquante',
+    seasonText: 'Prêt à déguster',
     priceXof: 2000,
-    statusText: 'Sélectionné',
-    shortDescription: '1kg · Amandes entières croquantes',
+    statusText: 'Prêt à déguster',
+    shortDescription: 'Amandes croquantes, arachides, sidèm & mangues séchées',
     story:
-      'Amandes entières soigneusement triées et conditionnées au stand N° 18, idéales à grignoter ou offrir en coffret.',
+      'Un coffret apéritif et goûter prêt à partager : amandes entières croquantes, arachides grillées, sidèm du terroir et mangues séchées.',
     harvestWindow: 'Toute l’année',
-    packingDetails: 'Sachet 1kg',
-    imageSrc: boutiqueAmandeImg,
-    imageAlt: 'Amandes entières dorées dans un panier tressé',
+    packingDetails: 'Coffret kraft compartimenté',
+    imageSrc: coffretAmandeTerroirImg,
+    imageAlt: 'Coffret kraft compartimenté garni d’amandes entières dorées, arachides en coque, sidèm et mangues séchées',
     variants: [
       {
         id: 'amande-1kg',
@@ -936,20 +937,20 @@ export const PRODUCTS: Product[] = [
   {
     id: 'gateau-coco-sandika',
     slug: 'gateau-coco-sandika',
-    name: 'Gateau coco',
-    wolofName: 'Gâteau koko',
+    name: 'Coffret Gâteau Coco & Guerté',
+    wolofName: 'Kofre u Gâteau koko ak guerté',
     category: 'Édition Export',
     origin: 'Dakar · Pikine',
-    seasonText: 'Fabrication du jour',
+    seasonText: 'Prêt à déguster',
     priceXof: 500,
     statusText: 'Artisanal',
-    shortDescription: 'Le sachet · Douceurs râpées à la noix de coco',
+    shortDescription: 'Gâteaux coco blancs & roses, gâteau guerté & mangues séchées',
     story:
-      'Confiserie traditionnelle sénégalaise préparée chaque matin avec de la noix de coco fraîchement râpée et légèrement caramélisée.',
+      'Nos douceurs traditionnelles prêtes à savourer : gâteaux coco blancs et roses fondants, gâteau guerté caramélisé et lamelles de mangues séchées.',
     harvestWindow: 'Disponible toute l’année',
-    packingDetails: 'Le sachet fraîcheur',
-    imageSrc: boutiqueGateauCocoImg,
-    imageAlt: 'Gâteaux coco sénégalais blancs et roses à la noix de coco râpée',
+    packingDetails: 'Coffret kraft fraîcheur',
+    imageSrc: coffretGateauCocoImg,
+    imageAlt: 'Coffret kraft compartimenté rempli de gâteaux coco blancs et roses, gâteau guerté et mangues séchées',
     variants: [
       {
         id: 'gateau-coco-sachet',
@@ -988,25 +989,25 @@ export const PRODUCTS: Product[] = [
   {
     id: 'bissap-rouge-sandika',
     slug: 'bissap-rouge-sandika',
-    name: 'Bissap',
-    wolofName: 'Bisaab bu xonq',
+    name: 'Coffret Bissap, Dattes & Gâteaux',
+    wolofName: 'Kofre u Bisaab, Tàndarma ak Gâteau',
     category: 'Édition Export',
-    origin: 'Louga · Kaolack',
-    seasonText: 'Calices rouges triés',
+    origin: 'Louga · Dakar',
+    seasonText: 'Prêt à déguster',
     priceXof: 2000,
-    statusText: 'Sélectionné',
-    shortDescription: 'Le sachet de 1kg · Fleurs d’hibiscus rouge',
+    statusText: 'Prêt à déguster',
+    shortDescription: 'Dattes, sidèm, gâteaux coco & guerté, amandes & bissap confit',
     story:
-      'Calices de bissap rouge profond séchés au soleil et dépoussiérés à la main pour un jus maison intense et parfumé.',
+      'Un coffret généreux prêt à déguster avec le thé ou à offrir : dattes charnues, sidèm brillants du Ferlo, gâteaux coco blancs et roses, amandes grillées, gâteau guerté et pétales de bissap confits.',
     harvestWindow: 'Toute l’année',
-    packingDetails: 'Le sachet de 1kg',
-    imageSrc: boutiqueBissapImg,
-    imageAlt: 'Fleurs séchées de bissap rouge dans un panier tressé',
+    packingDetails: 'Coffret kraft compartimenté prêt à offrir',
+    imageSrc: coffretBissapDattesImg,
+    imageAlt: 'Coffret kraft compartimenté garni de dattes, sidèm ambrés, gâteaux coco blancs et roses, amandes grillées, gâteau guerté et bissap confit',
     variants: [
       {
         id: 'bissap-1kg',
-        label: 'Le sachet de 1kg',
-        weightLabel: 'Le sachet de 1kg',
+        label: 'Coffret Dégustation',
+        weightLabel: '6 douceurs prêtes à manger',
         swatchHex: '#8E162B',
       },
     ],
@@ -1014,26 +1015,104 @@ export const PRODUCTS: Product[] = [
   {
     id: 'bouye-pulpe-senegal',
     slug: 'bouye-pulpe-senegal',
-    name: 'Bouye',
-    wolofName: 'Buy bu neex',
+    name: 'Coffret Douceurs du Terroir',
+    wolofName: 'Kofre u Buy ak Njàgg',
     category: 'Édition Export',
-    origin: 'Louga · Ferlo',
-    seasonText: 'Pulpe pure',
+    origin: 'Louga · Ferlo · Dakar',
+    seasonText: 'Prêt à déguster',
     priceXof: 1500,
-    statusText: 'Sélectionné',
-    shortDescription: '500g · Graines de baobab blanches naturelles',
+    statusText: 'Coup de cœur',
+    shortDescription: 'Bouye en cubes, cajou, sidèm, mangues séchées, guerté & coco',
     story:
-      'Graines de bouye triées blanches et poudreuses, prêtes à être infusées pour obtenir un jus de baobab onctueux et naturel.',
+      'Notre coffret signature noué à la ficelle naturelle, prêt à ouvrir et savourer : cubes fondants de bouye, noix de cajou grillées, sidèm ambrés, mangues séchées, gâteau guerté et gâteaux coco blancs et roses.',
     harvestWindow: 'Toute l’année',
-    packingDetails: '500g · Sachet scellé',
-    imageSrc: boutiqueBouyeImg,
-    imageAlt: 'Graines blanches naturelles de bouye dans un bol en céramique',
+    packingDetails: 'Coffret kraft compartimenté noué à la ficelle',
+    imageSrc: coffretPrestigeDouceursImg,
+    imageAlt: 'Coffret kraft noué à la ficelle garni de cubes de bouye, noix de cajou grillées, sidèm ambrés, mangues séchées, gâteau guerté et gâteaux coco blancs et roses',
     variants: [
       {
         id: 'bouye-500g',
-        label: '500g',
-        weightLabel: '500g',
+        label: 'Coffret Signature',
+        weightLabel: '6 douceurs prêtes à manger',
         swatchHex: '#D8CFC0',
+      },
+    ],
+  },
+  {
+    id: 'coffret-dakhar-sidem-noix',
+    slug: 'coffret-dakhar-sidem-noix',
+    name: 'Coffret Dakhar, Sidèm & Noix',
+    wolofName: 'Kofre u Daxaar, Sidém ak Gerte',
+    category: 'Édition Export',
+    origin: 'Saloum · Louga · Dakar',
+    seasonText: 'Prêt à déguster',
+    priceXof: 3500,
+    statusText: 'Prêt à déguster',
+    shortDescription: 'Dakhar sucré, sidèm, cajou, gâteau guerté, mangues & bouye',
+    story:
+      'Un équilibre parfait entre acidulé et croquant, prêt à savourer dès l’ouverture : boules de dakhar sucré, sidèm ambrés, noix de cajou grillées, gâteau guerté caramélisé, mangues séchées et cubes de bouye.',
+    harvestWindow: 'Disponible toute l’année',
+    packingDetails: 'Coffret kraft compartimenté prêt à offrir',
+    imageSrc: coffretDakharSidemNoixImg,
+    imageAlt: 'Coffret kraft compartimenté garni de boules de dakhar sucré, sidèm ambrés, noix de cajou grillées, gâteau guerté, mangues séchées et cubes de bouye',
+    variants: [
+      {
+        id: 'dakhar-sidem-degustation',
+        label: 'Coffret Dégustation',
+        weightLabel: '6 douceurs prêtes à manger',
+        swatchHex: '#6E3B23',
+      },
+    ],
+  },
+  {
+    id: 'coffret-pause-ataya-coco',
+    slug: 'coffret-pause-ataya-coco',
+    name: 'Coffret Pause Ataya & Coco',
+    wolofName: 'Kofre u Ataaya ak Koko',
+    category: 'Édition Export',
+    origin: 'Dakar · Pikine · Kaolack',
+    seasonText: 'Prêt à déguster',
+    priceXof: 3000,
+    statusText: 'Spécial partage',
+    shortDescription: 'Arachides salées, gâteau guerté & coco, coco toasté, dattes & papaye',
+    story:
+      'L’accompagnement rêvé autour du thé ataya ou d’un moment convivial en famille : arachides grillées salées, gâteau guerté croquant, gâteau coco blanc et rose, copeaux de coco toasté, dattes moelleuses et dés de papaye séchée.',
+    harvestWindow: 'Disponible toute l’année',
+    packingDetails: 'Coffret kraft compartimenté fraîcheur',
+    imageSrc: coffretPauseAtayaCocoImg,
+    imageAlt: 'Coffret kraft compartimenté à côté d’un verre de thé ataya, rempli d’arachides grillées, gâteau guerté, gâteau coco blanc et rose, coco toasté, dattes et papaye séchée',
+    variants: [
+      {
+        id: 'ataya-coco-partage',
+        label: 'Coffret Partage',
+        weightLabel: '6 douceurs prêtes à manger',
+        swatchHex: '#E89AB0',
+      },
+    ],
+  },
+  {
+    id: 'coffret-prestige-cajou-fruits',
+    slug: 'coffret-prestige-cajou-fruits',
+    name: 'Coffret Prestige Cajou & Fruits',
+    wolofName: 'Kofre u Darkassé ak Meññeef',
+    category: 'Édition Export',
+    origin: 'Casamance · Dakar',
+    seasonText: 'Édition Cadeau',
+    priceXof: 5500,
+    statusText: 'Édition Cadeau',
+    shortDescription: 'Cajou au miel, amandes, ananas séché, roses de mangue, gingembre & dakhar',
+    story:
+      'Notre coffret cadeau d’exception noué à la ficelle naturelle : noix de cajou caramélisées au miel, amandes entières grillées, rondelles d’ananas confit, roses de mangue séchée, gingembre confit et bouchées de tamarin sucré.',
+    harvestWindow: 'Disponible toute l’année',
+    packingDetails: 'Coffret kraft compartimenté noué à la ficelle',
+    imageSrc: coffretPrestigeCajouFruitsImg,
+    imageAlt: 'Coffret kraft cadeau noué à la ficelle garni de noix de cajou au miel, amandes grillées, ananas séché, roses de mangue, gingembre confit et bouchées de dakhar caramélisé',
+    variants: [
+      {
+        id: 'prestige-cajou-cadeau',
+        label: 'Coffret Cadeau',
+        weightLabel: '6 sélections prêtes à offrir',
+        swatchHex: '#C97B36',
       },
     ],
   },
@@ -1115,6 +1194,60 @@ export const PRODUCTS: Product[] = [
       },
     ],
   },
+  {
+    id: 'panier-royal-sandika',
+    slug: 'panier-royal-sandika',
+    name: 'Panier Royal Teranga',
+    wolofName: 'Mbagg u Buur',
+    category: 'Paniers Diaspora',
+    origin: 'Marché Sandika · Pikine',
+    seasonText: 'Édition Signature',
+    priceXof: 19500,
+    statusText: 'Photo WhatsApp incluse',
+    shortDescription: 'Corbeille rubanée · env. 10kg · Mangues, corossol, papaye, ananas & bissap',
+    story:
+      'Notre plus généreuse corbeille tressée nouée d’un ruban terracotta : mangues Kent juteuses, corossol de Thiès, papaye corail, ananas Victoria doré, bananes douces, citrons verts et fleurs de bissap fraîches. Preuve photo WhatsApp incluse.',
+    harvestWindow: 'Disponible toute l’année',
+    packingDetails: 'Corbeille tressée rubanée 10 kg + carte personnalisée',
+    imageSrc: panierRoyalSandikaImg,
+    imageAlt:
+      'Corbeille tressée royale nouée d’un ruban terracotta débordant de mangues Kent, corossol coupé, papaye corail, ananas Victoria, bananes et fleurs de bissap',
+    variants: [
+      {
+        id: 'royal-10kg',
+        label: 'Corbeille Royale 10 kg',
+        weightLabel: '10 kg environ · 6 à 8 personnes',
+        swatchHex: '#C4420E',
+      },
+    ],
+  },
+  {
+    id: 'panier-gourmand-duos',
+    slug: 'panier-gourmand-duos',
+    name: 'Panier Duo Fruits & Coffret',
+    wolofName: 'Mbagg ak Kofre u Njàgg',
+    category: 'Paniers Diaspora',
+    origin: 'Marché Sandika · Pikine',
+    seasonText: 'Nouveauté Cadeau',
+    priceXof: 21500,
+    statusText: 'Livraison offerte Dakar',
+    shortDescription: 'Panier tressé + coffret prêt à déguster (cajou, gâteau coco & guerté)',
+    story:
+      'Le cadeau complet qui marie la fraîcheur des fruits tropicaux (mangue Kent, papaye Solo, ananas Victoria, bananes rouges et fleurs d’hibiscus) à un coffret gourmand prêt à déguster : noix de cajou grillées, gâteau guerté, gâteau coco blanc et rose et mangues séchées.',
+    harvestWindow: 'Disponible toute l’année',
+    packingDetails: 'Panier tressé + coffret kraft 4 douceurs + livraison offerte Dakar',
+    imageSrc: panierGourmandDuosImg,
+    imageAlt:
+      'Panier tressé élégant réunissant mangues, papaye, ananas, bananes rouges et hibiscus avec un coffret ouvert de cajou, gâteau guerté, gâteau coco et mangues séchées',
+    variants: [
+      {
+        id: 'duo-panier-coffret',
+        label: 'Duo Panier + Coffret',
+        weightLabel: 'Fruits frais + coffret gourmand',
+        swatchHex: '#8E4312',
+      },
+    ],
+  },
 ];
 
 export const HOME_DAILY_MARKET_IDS: string[] = [
@@ -1147,13 +1280,29 @@ export const SHOP_BOUTIQUE_IDS: string[] = [
   'cerise-senegal',
 ];
 
+export const HOME_SHOWCASE_COFFRET_IDS: string[] = [
+  'coffret-prestige-cajou-fruits',
+  'bouye-pulpe-senegal',
+  'coffret-pause-ataya-coco',
+  'coffret-dakhar-sidem-noix',
+];
+
+export const HOME_SHOWCASE_PANIER_IDS: string[] = [
+  'panier-royal-sandika',
+  'panier-gourmand-duos',
+  'panier-prestige-maman',
+  'panier-teranga-soleil',
+];
+
 export const DIASPORA_SHOWCASE_IDS: string[] = [
+  'panier-royal-sandika',
+  'panier-gourmand-duos',
   'panier-teranga-soleil',
   'panier-vitamines-soleil',
   'panier-famille-genereux',
   'panier-teranga-hibiscus',
-  'coffret-terroir-ndir',
-  'coffret-gourmand-noix',
+  'panier-saveurs-sauvages',
+  'panier-prestige-maman',
 ];
 
 export const CATEGORIES: Array<'Tout' | Product['category']> = [
@@ -1197,23 +1346,23 @@ export const FRUIT_CATEGORIES_SHOWCASE: CategoryShowcaseItem[] = [
   },
   {
     category: 'Paniers Diaspora',
-    title: 'Paniers Diaspora',
+    title: 'Paniers Teranga',
     wolofTag: 'Mbagg u Teranga',
-    subtitle: '6 paniers tressés livrés à vos proches avec photo WhatsApp.',
-    badgeText: '6 paniers · Photo incluse',
-    imageSrc: catPaniersDiasporaImg,
+    subtitle: '12 paniers tressés livrés à vos proches avec photo WhatsApp.',
+    badgeText: '12 paniers · Photo incluse',
+    imageSrc: panierRoyalSandikaImg,
     imageAlt:
-      'Grand panier tressé Teranga garni de mangues, papayes, bananes, citrons verts et fleurs d’hibiscus',
+      'Corbeille tressée royale nouée d’un ruban terracotta débordant de mangues Kent, corossol, papaye, ananas, bananes et fleurs de bissap',
   },
   {
     category: 'Édition Export',
-    title: 'Édition Export',
-    wolofTag: 'Buy, Bisaab & Koko',
-    subtitle: 'Bissap, Bouye, Coco Lait/Gingembre/Menthe & Gingembre-Citrons.',
-    badgeText: '3 coffrets · Voyage',
-    imageSrc: catExportImg,
+    title: 'Coffrets',
+    wolofTag: 'Kofre yu neex',
+    subtitle: 'Coffrets prêts à déguster : noix, gâteau coco, gâteau guerté, sidèm, bouye & mangues.',
+    badgeText: '12 coffrets · Prêts à manger',
+    imageSrc: coffretPrestigeDouceursImg,
     imageAlt:
-      'Fleurs de bissap rouge séchées, poudre de baobab bouye, gingembre frais et citrons verts',
+      'Coffret kraft compartimenté prêt à déguster rempli de cubes de bouye, noix de cajou, sidèm, mangues séchées, gâteau guerté et gâteaux coco',
   },
 ];
 
