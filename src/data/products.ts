@@ -37,7 +37,7 @@ import { Product, ProductCategory } from '../types/shop';
 export const SANDIKA_LOGO_PATH = '/assets/aistudio/image_4f6ad148.png';
 
 export const HERO_SANDIKA_IMAGE = {
-  src: '/assets/aistudio/image_b151ed88.png',
+  src: '/assets/aistudio/image_b151ed88.webp',
   alt: 'Panier tressé rempli de mangues Kent, corossol, madd de Casamance et papaye fraîche du marché Sandika',
 };
 
@@ -57,7 +57,7 @@ export const PRODUCTS: Product[] = [
       'Cueillies à maturité sur l’arbre dans les vergers de Casamance et des Niayes, nos mangues Kent arrivent dès l’aube au marché Sandika de Pikine. Chair fondante sans fibres et parfum intense.',
     harvestWindow: 'Mai — Août (Arrivages quotidiens)',
     packingDetails: 'Caisse ventilée 2 kg ou 5 kg triée à la main',
-    imageSrc: '/assets/aistudio/image_ad4d6464.png',
+    imageSrc: '/assets/aistudio/image_ad4d6464.jpg',
     imageAlt:
       'Mangues Kent mûres du Sénégal rouges et dorées avec demi-mangue coupée en dés juteux et feuilles fraîches',
     variants: [
@@ -91,7 +91,7 @@ export const PRODUCTS: Product[] = [
       'Cultivé sans traitement dans la région de Thiès, le corossol séduit par sa chair blanche onctueuse, légèrement acidulée, parfaite nature ou en jus frais.',
     harvestWindow: 'Toute l’année',
     packingDetails: 'Protection individuelle antichoc en papier kraft',
-    imageSrc: '/assets/aistudio/image_07097519.png',
+    imageSrc: '/assets/aistudio/image_07097519.jpg',
     imageAlt: 'Corossol vert frais entier et coupé en deux révélant sa pulpe blanche crémeuse',
     variants: [
       {
@@ -158,7 +158,7 @@ export const PRODUCTS: Product[] = [
       'Récolté sur les arbres du Cayor, le Ditakh est sélectionné avec soin pour sa coque intacte et sa chair verte sucrée-acidulée très riche en vitamine C.',
     harvestWindow: 'Décembre — Avril',
     packingDetails: 'Panier aéré doublé de papier kraft alimentaire',
-    imageSrc: '/assets/aistudio/image_e4224f3f.png',
+    imageSrc: '/assets/aistudio/image_e4224f3f.jpg',
     imageAlt:
       'Fruits frais de Ditakh du Cayor entiers et ouverts montrant la pulpe vert émeraude',
     variants: [
@@ -192,7 +192,7 @@ export const PRODUCTS: Product[] = [
       'Conçu spécialement pour les Sénégalais de la diaspora souhaitant gâter leurs proches à Pikine, Guédiawaye ou Dakar : mangues Kent, papaye, bananes, citrons verts et bissap, avec photo de remise sur WhatsApp.',
     harvestWindow: 'Disponible toute l’année',
     packingDetails: 'Panier tressé + mot personnalisé + photo WhatsApp',
-    imageSrc: '/src/assets/images/fruit_panier_teranga_1796738199556.jpg',
+    imageSrc: fruitPanierTerangaImg,
     imageAlt:
       'Panier Teranga tressé rempli de mangues Kent, papayes, bananes, citrons verts et fleurs de bissap',
     variants: [
@@ -293,7 +293,7 @@ export const PRODUCTS: Product[] = [
       'L’essentiel quotidien des familles à Dakar et Pikine : 3 mangues Kent, 1 papaye Solo, un sachet de madd, des ditakh et des citrons verts fraîchement débarqués au stand Sandika.',
     harvestWindow: 'Toute l’année',
     packingDetails: 'Panier de marché réutilisable livré en 2 h à Dakar',
-    imageSrc: '/src/assets/images/hero_sandika_harvest_1796738198439.jpg',
+    imageSrc: heroSandikaHarvestImg,
     imageAlt:
       'Panier garni de fruits de saison sénégalais mangues papayes madd et ditakh',
     variants: [
@@ -360,7 +360,7 @@ export const PRODUCTS: Product[] = [
       'Cueillies à la rosée dans les vergers de Sangalkam, nos goyaves roses embaument tout le panier dès l’ouverture. Idéales fraîches ou en jus vitaminé.',
     harvestWindow: 'Novembre — Mars',
     packingDetails: 'Barquette aérée de 1 kg ou 2 kg',
-    imageSrc: '/assets/aistudio/image_13b6d23f.png',
+    imageSrc: '/assets/aistudio/image_13b6d23f.jpg',
     imageAlt: 'Goyaves roses fraîches entières et coupées montrant leur chair rose parfumée',
     variants: [
       {
@@ -630,7 +630,7 @@ export const PRODUCTS: Product[] = [
       'Cueillie à belle maturité dans la zone des Niayes, notre papaye locale Solo offre une chair rouge-corail généreuse, parfumée et très digeste, prête dès le petit-déjeuner.',
     harvestWindow: 'Toute l’année',
     packingDetails: 'Protection papier kraft antichoc à l’unité',
-    imageSrc: '/assets/aistudio/image_dc455a74.png',
+    imageSrc: '/assets/aistudio/image_dc455a74.jpg',
     imageAlt: 'Papaye locale mûre entière, coupée en deux et en tranches orange vif sur bois avec feuilles fraîches',
     variants: [
       {
