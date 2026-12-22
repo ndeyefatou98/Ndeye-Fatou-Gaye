@@ -272,7 +272,7 @@ export function HomeMarketSection({
                     onClick={onOpenBaskets}
                     className="group inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#163414] bg-[#163414] px-4 text-[13px] font-semibold text-white whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5 hover:border-[#234E1E] hover:bg-[#234E1E]"
                   >
-                    <span>Voir les 13 paniers</span>
+                    <span>Voir les 14 paniers</span>
                     <ArrowRight
                       className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
                       aria-hidden="true"

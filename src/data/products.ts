@@ -35,6 +35,7 @@ import panierFamilleGenereuxImg from '../assets/images/panier_famille_genereux_1
 import panierGourmandDuosImg from '../assets/images/panier_gourmand_duos_1797801459666.jpg';
 import panierJusVitaliteImg from '../assets/images/panier_jus_vitalite_1796824752816.jpg';
 import panierNdiambourImg from '../assets/images/panier_ndiambour_decouverte_1796824751469.jpg';
+import panierNdiggelSandikaImg from '../assets/images/panier_ndiggel_sandika.jpg';
 import panierPrestigeMamanImg from '../assets/images/panier_prestige_maman_1796824751019.jpg';
 import panierRoyalSandikaImg from '../assets/images/panier_royal_sandika_1797801457891.jpg';
 import panierTerroirLuxeImg from '../assets/images/panier_terroir_luxe_1797848562083.jpg';
@@ -1507,6 +1508,40 @@ export const PRODUCTS: Product[] = [
       },
     ],
   },
+  {
+    id: 'panier-ndiggel-terroir-sandika',
+    slug: 'panier-ndiggel-terroir-sandika',
+    name: 'Panier Ndiggel Terroir & Noix',
+    wolofName: 'Mbagg u Ndiggel Sandika',
+    category: 'Paniers Diaspora',
+    origin: 'Marché Sandika · Pikine',
+    seasonText: 'Nouveauté Terroir',
+    priceXof: 16500,
+    statusText: 'Photo WhatsApp incluse',
+    shortDescription: 'Grand panier raphia · env. 7,5 kg · Fruits, solom, sidèm & cajou',
+    story:
+      'Grand panier tressé à la main au Sénégal avec sa bordure vert forêt et son nœud en raphia naturel, garni de mangues Kent, corossol, papaye locale, oranges fraîches, goyaves, ditakh et tamarin, accompagnés de trois sachets kraft remplis de sidèm, solom et noix de cajou grillées.',
+    harvestWindow: 'Disponible toute l’année',
+    packingDetails: 'Grand panier artisanal en palme & raphia + photo WhatsApp incluse',
+    imageSrc: panierNdiggelSandikaImg,
+    imageAlt:
+      'Grand panier traditionnel sénégalais tressé avec nœud en raphia rempli de mangues Kent, corossol, papaye, oranges, goyaves, ditakh, tamarin et sachets kraft de sidèm, solom et noix de cajou',
+    variants: [
+      {
+        id: 'ndiggel-7-5kg',
+        label: 'Grand Panier (~7,5 kg)',
+        weightLabel: '7,5 kg · Famille 4 à 6 pers.',
+        swatchHex: '#3D7A1C',
+      },
+      {
+        id: 'ndiggel-11kg',
+        label: 'Format Réception (~11 kg)',
+        weightLabel: '11 kg · Livraison offerte Dakar',
+        swatchHex: '#E64815',
+        priceDeltaXof: 5500,
+      },
+    ],
+  },
 ];
 
 export const HOME_DAILY_MARKET_IDS: string[] = [
@@ -1550,18 +1585,18 @@ export const HOME_SHOWCASE_COFFRET_IDS: string[] = [
 ];
 
 export const HOME_SHOWCASE_PANIER_IDS: string[] = [
+  'panier-ndiggel-terroir-sandika',
   'panier-trio-abondance-sandika',
   'panier-royal-sandika',
   'panier-gourmand-duos',
-  'panier-prestige-maman',
 ];
 
 export const DIASPORA_SHOWCASE_IDS: string[] = [
+  'panier-ndiggel-terroir-sandika',
   'panier-trio-abondance-sandika',
   'panier-royal-sandika',
   'panier-gourmand-duos',
   'panier-teranga-soleil',
-  'panier-vitamines-soleil',
   'panier-famille-genereux',
   'panier-saveurs-sauvages',
   'panier-prestige-maman',
@@ -1610,8 +1645,8 @@ export const FRUIT_CATEGORIES_SHOWCASE: CategoryShowcaseItem[] = [
     category: 'Paniers Diaspora',
     title: 'Paniers Teranga',
     wolofTag: 'Mbagg u Teranga',
-    subtitle: '13 paniers tressés livrés à vos proches avec photo WhatsApp.',
-    badgeText: '13 paniers · Photo incluse',
+    subtitle: '14 paniers tressés livrés à vos proches avec photo WhatsApp.',
+    badgeText: '14 paniers · Photo incluse',
     imageSrc: panierRoyalSandikaImg,
     imageAlt:
       'Corbeille tressée royale nouée d’un ruban terracotta débordant de mangues Kent, corossol, papaye, ananas, bananes et fleurs de bissap',

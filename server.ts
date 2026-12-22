@@ -106,6 +106,7 @@ Produits (id | nom | FCFA / EUR) :
 - panier-royal-sandika | Panier Royal Teranga 10kg | 19500 / 29,73€
 - panier-gourmand-duos | Panier Duo Fruits & Coffret | 21500 / 32,78€
 - panier-trio-abondance-sandika | Panier Trio Abondance Sandika 15kg (3 paniers, livraison offerte) | 24500 / 37,35€
+- panier-ndiggel-terroir-sandika | Panier Ndiggel Terroir & Noix 7,5kg (11kg: 22000) | 16500 / 25,15€
 - coffret-dakhar-sidem-noix | Coffret Dakhar, Sidèm & Noix (prêt à manger) | 3500 / 5,34€
 - coffret-pause-ataya-coco | Coffret Pause Ataya & Coco (prêt à manger) | 3000 / 4,57€
 - coffret-prestige-cajou-fruits | Coffret Prestige Émeraude & Or | 5500 / 8,38€
@@ -849,6 +850,14 @@ const AUTHORITATIVE_CATALOG_PRICES: Record<
     variants: {
       'trio-15kg': { label: 'Trio 3 paniers (~15 kg)', deltaXof: 0 },
       'trio-prestige-18kg': { label: 'Grand Trio Prestige (~18 kg)', deltaXof: 4500 },
+    },
+  },
+  'panier-ndiggel-terroir-sandika': {
+    name: 'Panier Ndiggel Terroir & Noix',
+    baseXof: 16500,
+    variants: {
+      'ndiggel-7-5kg': { label: 'Grand Panier (~7,5 kg)', deltaXof: 0 },
+      'ndiggel-11kg': { label: 'Format Réception (~11 kg)', deltaXof: 5500 },
     },
   },
 };
