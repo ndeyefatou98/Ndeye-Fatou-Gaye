@@ -38,6 +38,7 @@ import panierNdiambourImg from '../assets/images/panier_ndiambour_decouverte_179
 import panierPrestigeMamanImg from '../assets/images/panier_prestige_maman_1796824751019.jpg';
 import panierRoyalSandikaImg from '../assets/images/panier_royal_sandika_1797801457891.jpg';
 import panierTerroirLuxeImg from '../assets/images/panier_terroir_luxe_1797848562083.jpg';
+import panierTrioAbondanceImg from '../assets/images/panier_trio_abondance_sandika.jpg';
 import panierVitaminesSoleilImg from '../assets/images/panier_vitamines_soleil_1797600106476.jpg';
 import { Product, ProductCategory } from '../types/shop';
 
@@ -1472,6 +1473,40 @@ export const PRODUCTS: Product[] = [
       },
     ],
   },
+  {
+    id: 'panier-trio-abondance-sandika',
+    slug: 'panier-trio-abondance-sandika',
+    name: 'Panier Trio Abondance Sandika',
+    wolofName: 'Ñetti Mbagg u Sandika',
+    category: 'Paniers Diaspora',
+    origin: 'Marché Sandika · Pikine',
+    seasonText: 'Nouveauté Famille',
+    priceXof: 24500,
+    statusText: 'Livraison offerte Dakar',
+    shortDescription: '3 paniers tressés · env. 15 kg · 100 % fruits de Sandika',
+    story:
+      'Trois paniers en osier tressé remplis à ras bord de nos meilleurs fruits du marché Sandika : mangues Kent, corossol de Thiès, papaye locale, oranges fraîches, madd de Casamance, goyave rose, ditakh, solom et sidèm.',
+    harvestWindow: 'Disponible toute l’année',
+    packingDetails: '3 paniers tressés avec anse + photo WhatsApp + livraison offerte Dakar',
+    imageSrc: panierTrioAbondanceImg,
+    imageAlt:
+      'Trio de paniers en osier tressé remplis de mangues Kent, corossol, papaye, oranges, madd, goyaves roses, ditakh, solom et sidèm du marché Sandika',
+    variants: [
+      {
+        id: 'trio-15kg',
+        label: 'Trio 3 paniers (~15 kg)',
+        weightLabel: '3 paniers garnis · Grande famille',
+        swatchHex: '#E64815',
+      },
+      {
+        id: 'trio-prestige-18kg',
+        label: 'Grand Trio Prestige (~18 kg)',
+        weightLabel: '3 paniers XXL · Fête & Cérémonie',
+        swatchHex: '#3D7A1C',
+        priceDeltaXof: 4500,
+      },
+    ],
+  },
 ];
 
 export const HOME_DAILY_MARKET_IDS: string[] = [
@@ -1515,19 +1550,19 @@ export const HOME_SHOWCASE_COFFRET_IDS: string[] = [
 ];
 
 export const HOME_SHOWCASE_PANIER_IDS: string[] = [
+  'panier-trio-abondance-sandika',
   'panier-royal-sandika',
   'panier-gourmand-duos',
   'panier-prestige-maman',
-  'panier-teranga-soleil',
 ];
 
 export const DIASPORA_SHOWCASE_IDS: string[] = [
+  'panier-trio-abondance-sandika',
   'panier-royal-sandika',
   'panier-gourmand-duos',
   'panier-teranga-soleil',
   'panier-vitamines-soleil',
   'panier-famille-genereux',
-  'panier-teranga-hibiscus',
   'panier-saveurs-sauvages',
   'panier-prestige-maman',
 ];
@@ -1575,8 +1610,8 @@ export const FRUIT_CATEGORIES_SHOWCASE: CategoryShowcaseItem[] = [
     category: 'Paniers Diaspora',
     title: 'Paniers Teranga',
     wolofTag: 'Mbagg u Teranga',
-    subtitle: '12 paniers tressés livrés à vos proches avec photo WhatsApp.',
-    badgeText: '12 paniers · Photo incluse',
+    subtitle: '13 paniers tressés livrés à vos proches avec photo WhatsApp.',
+    badgeText: '13 paniers · Photo incluse',
     imageSrc: panierRoyalSandikaImg,
     imageAlt:
       'Corbeille tressée royale nouée d’un ruban terracotta débordant de mangues Kent, corossol, papaye, ananas, bananes et fleurs de bissap',
