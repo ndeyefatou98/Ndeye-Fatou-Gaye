@@ -120,40 +120,9 @@ export function Footer({
 
       <BotanicalDecor variant="footer" />
 
-      <div className="relative z-10 mx-auto max-w-[1440px] px-6 pt-12 pb-10 lg:px-12 lg:pt-14">
-        {/* Bandeau signature : Logo + slogan à gauche, Réseaux sociaux officiels à droite */}
-        <div className="flex flex-col justify-between gap-6 border-b border-white/15 pb-9 lg:flex-row lg:items-center">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
-            <button
-              type="button"
-              onClick={onGoHome}
-              aria-label="SANDIKA délices — Retour à l’accueil"
-              className="inline-flex w-fit cursor-pointer items-center rounded-xl bg-[#FCFBF8] px-3.5 py-2 shadow-sm transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F4A918]"
-            >
-              <img
-                src={SANDIKA_LOGO_PATH}
-                alt="SANDIKA délices"
-                className="h-8 w-auto object-contain"
-              />
-            </button>
-
-            <div>
-              <p className="font-serif text-lg font-medium tracking-tight text-white">
-                Du parfum dans vos paniers. Du terroir à partager.
-              </p>
-              <p className="mt-0.5 text-xs text-[#C8DEC0]">
-                Marché Sandika, Stand N° 18 · Pikine, Dakar · Livraison express &amp; Diaspora
-              </p>
-            </div>
-          </div>
-
-          <p className="text-xs text-[#C8DEC0]">
-            Dakar, Sénégal · Marché Sandika, Stand N° 18 · À votre écoute sur WhatsApp
-          </p>
-        </div>
-
-        {/* Grille éditoriale 4 colonnes */}
-        <div className="grid grid-cols-1 gap-10 py-11 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+      <div className="relative z-10 mx-auto max-w-[1440px] px-6 pt-12 pb-9 lg:px-12 lg:pt-14">
+        {/* Grille éditoriale 4 colonnes en premier */}
+        <div className="grid grid-cols-1 gap-10 pb-11 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* Colonne 1 : Histoire & Assistant */}
           <div className="lg:col-span-4">
             <h2 className="font-serif text-2xl font-medium tracking-tight text-[#F4A918]">
@@ -297,14 +266,30 @@ export function Footer({
           </div>
         </div>
 
-        {/* Filet séparateur + barre inférieure avec réseaux sociaux à droite */}
-        <div className="flex flex-col justify-between gap-4 border-t border-white/15 pt-6 text-xs text-[#B6D1AC] lg:flex-row lg:items-center">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <p onClick={handleCopyrightTap} className="select-none">
-              © {new Date().getFullYear()} Les Délices de Sandika · Marché Sandika, Pikine. Tous droits réservés.
-            </p>
-            <span aria-hidden="true" className="hidden sm:inline">·</span>
-            <p>Mentions légales · Confidentialité · CGV</p>
+        {/* Bandeau final : Logo + slogan + réseaux sociaux en dernier lieu */}
+        <div className="flex flex-col justify-between gap-6 border-t border-white/15 pt-8 lg:flex-row lg:items-center">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
+            <button
+              type="button"
+              onClick={onGoHome}
+              aria-label="SANDIKA délices — Retour à l’accueil"
+              className="inline-flex w-fit cursor-pointer items-center rounded-xl bg-[#FCFBF8] px-3.5 py-2 shadow-sm transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F4A918]"
+            >
+              <img
+                src={SANDIKA_LOGO_PATH}
+                alt="SANDIKA délices"
+                className="h-8 w-auto object-contain"
+              />
+            </button>
+
+            <div>
+              <p className="font-serif text-lg font-medium tracking-tight text-white">
+                Du parfum dans vos paniers. Du terroir à partager.
+              </p>
+              <p className="mt-0.5 text-xs text-[#C8DEC0]">
+                Marché Sandika, Stand N° 18 · Pikine, Dakar · Livraison express &amp; Diaspora
+              </p>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center">
@@ -322,6 +307,14 @@ export function Footer({
               </a>
             ))}
           </div>
+        </div>
+
+        {/* Ligne finale de droits d'auteur et mentions légales */}
+        <div className="mt-6 flex flex-col justify-between gap-2 border-t border-white/10 pt-5 text-xs text-[#B6D1AC] sm:flex-row sm:items-center">
+          <p onClick={handleCopyrightTap} className="select-none">
+            © {new Date().getFullYear()} Les Délices de Sandika · Marché Sandika, Pikine. Tous droits réservés.
+          </p>
+          <p>Mentions légales · Confidentialité · CGV</p>
         </div>
       </div>
     </footer>
