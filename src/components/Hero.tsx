@@ -197,12 +197,12 @@ export function Hero({
       <BotanicalDecor variant="hero" />
 
       {/* Bloc Hero Principal */}
-      <div className="relative z-10 mx-auto max-w-[1440px] px-6 pt-10 pb-14 lg:px-12 lg:pt-14 lg:pb-18">
-        <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-12 lg:gap-12">
-          {/* Colonne gauche : Accroche & Double CTA compacts de taille identique */}
-          <div className="md:col-span-6">
+      <div className="relative z-10 mx-auto max-w-[1440px] px-6 pt-8 pb-12 lg:px-10 lg:pt-10 lg:pb-14">
+        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12 lg:gap-10">
+          {/* Colonne gauche : Accroche & Double CTA compacts strictement identiques */}
+          <div className="md:col-span-5">
             <h1
-              className="animate-sandika-rise font-serif text-[clamp(2.35rem,4vw,3.7rem)] font-semibold leading-[1.07] tracking-tight text-white"
+              className="animate-sandika-rise font-serif text-[clamp(2.15rem,3.6vw,3.35rem)] font-semibold leading-[1.08] tracking-tight text-white"
             >
               La fraîcheur du{' '}
               <span className="text-[#F4A918]">marché Sandika</span>, livrée
@@ -211,21 +211,21 @@ export function Hero({
 
             <p
               style={{ animationDelay: '70ms' }}
-              className="animate-sandika-rise mt-5 max-w-lg text-[15.5px] leading-relaxed text-[#E2ECE0]"
+              className="animate-sandika-rise mt-4 max-w-md text-[15px] leading-relaxed text-[#E2ECE0]"
             >
               Les meilleurs fruits de saison, choisis avec soin et livrés en 2h
               à Dakar, pour vous ou pour faire plaisir à ceux qui comptent.
             </p>
 
-            {/* Double CTA compacts et équilibrés */}
+            {/* Double CTA compacts de largeur et hauteur strictement identiques */}
             <div
               style={{ animationDelay: '130ms' }}
-              className="animate-sandika-rise mt-6 flex flex-wrap items-center gap-2.5"
+              className="animate-sandika-rise mt-6 grid w-full max-w-[238px] grid-cols-1 gap-2.5 sm:max-w-[464px] sm:grid-cols-2 md:max-w-[238px] md:grid-cols-1 xl:max-w-[464px] xl:grid-cols-2"
             >
               <button
                 type="button"
                 onClick={onOrderLocal}
-                className="inline-flex min-h-9 cursor-pointer items-center justify-center rounded-lg bg-[#F4A918] px-4 py-2 text-center text-[12.5px] font-semibold leading-none text-[#1C1917] shadow-[0_8px_18px_-8px_rgba(244,169,24,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFB732] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F4A918]"
+                className="inline-flex h-10 w-full cursor-pointer items-center justify-center rounded-lg bg-[#F4A918] px-3 text-center text-[12px] font-semibold leading-none text-[#1C1917] shadow-[0_8px_18px_-8px_rgba(244,169,24,0.55)] whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFB732] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F4A918]"
               >
                 Je commande à Dakar
               </button>
@@ -233,7 +233,7 @@ export function Hero({
               <button
                 type="button"
                 onClick={onOrderDiaspora}
-                className="inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-white/35 bg-white/[0.08] px-4 py-2 text-center text-[12.5px] font-semibold leading-none text-white shadow-[0_6px_16px_-8px_rgba(0,0,0,0.4)] transition-all duration-200 hover:-translate-y-0.5 hover:border-white/60 hover:bg-white/[0.15] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex h-10 w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-white/35 bg-white/[0.08] px-3 text-center text-[12px] font-semibold leading-none text-white shadow-[0_6px_16px_-8px_rgba(0,0,0,0.4)] whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5 hover:border-white/60 hover:bg-white/[0.15] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <span>J’offre depuis la diaspora</span>
                 <Heart
@@ -245,14 +245,14 @@ export function Hero({
 
             <p
               style={{ animationDelay: '180ms' }}
-              className="animate-sandika-rise mt-6 text-[13px] text-[#C6DBC1]"
+              className="animate-sandika-rise mt-5 text-[13px] text-[#C6DBC1]"
             >
               Cueillis avec soin, livrés avec le sourire
             </p>
           </div>
 
-          {/* Colonne droite : Scène vivante ultra-fraîche (mangues, corossols, papayes, solom, sidèm & enfants) */}
-          <div className="relative md:col-span-6">
+          {/* Colonne droite agrandie : Scène vivante ultra-fraîche */}
+          <div className="relative md:col-span-7">
             <div
               style={{ animationDelay: '100ms' }}
               className="animate-sandika-rise relative"
@@ -263,22 +263,22 @@ export function Hero({
             >
               {/* Petits éclats et feuilles flottants */}
               <Sparkles
-                className="animate-sandika-twinkle pointer-events-none absolute -top-4 left-3 z-20 h-6 w-6 text-[#F4A918]"
+                className="animate-sandika-twinkle pointer-events-none absolute -top-4 left-4 z-20 h-7 w-7 text-[#F4A918]"
                 aria-hidden="true"
               />
               <Leaf
                 style={{ animationDelay: '0.6s' }}
-                className="animate-sandika-leaf-sway pointer-events-none absolute top-14 -left-4 z-20 h-6 w-6 fill-[#8FCC4C]/75 text-[#C8EE95]"
+                className="animate-sandika-leaf-sway pointer-events-none absolute top-14 -left-4 z-20 h-7 w-7 fill-[#8FCC4C]/75 text-[#C8EE95]"
                 aria-hidden="true"
               />
               <Leaf
                 style={{ animationDelay: '1.1s' }}
-                className="animate-sandika-leaf-sway pointer-events-none absolute top-24 -right-4 z-20 h-6 w-6 fill-[#8FCC4C]/70 text-[#B7E37E]"
+                className="animate-sandika-leaf-sway pointer-events-none absolute top-28 -right-4 z-20 h-7 w-7 fill-[#8FCC4C]/70 text-[#B7E37E]"
                 aria-hidden="true"
               />
               <Sparkles
                 style={{ animationDelay: '1.6s' }}
-                className="animate-sandika-twinkle pointer-events-none absolute -bottom-2 left-16 z-20 h-5 w-5 text-[#FFD268]"
+                className="animate-sandika-twinkle pointer-events-none absolute -bottom-3 left-16 z-20 h-6 w-6 text-[#FFD268]"
                 aria-hidden="true"
               />
 
@@ -287,7 +287,7 @@ export function Hero({
                 <div
                   key={fruit.alt}
                   style={{ animationDelay: fruit.delay }}
-                  className={`animate-sandika-fruit-bob pointer-events-none absolute z-30 h-13 w-13 overflow-hidden rounded-full border-2 ${fruit.borderColor} bg-white shadow-[0_14px_26px_-8px_rgba(0,0,0,0.5)] sm:h-16 sm:w-16 ${fruit.className}`}
+                  className={`animate-sandika-fruit-bob pointer-events-none absolute z-30 h-14 w-14 overflow-hidden rounded-full border-2 ${fruit.borderColor} bg-white shadow-[0_14px_26px_-8px_rgba(0,0,0,0.5)] sm:h-18 sm:w-18 lg:h-20 lg:w-20 ${fruit.className}`}
                 >
                   <img
                     src={fruit.src}
