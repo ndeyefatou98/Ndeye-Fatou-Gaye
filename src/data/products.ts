@@ -7,6 +7,9 @@ import boutiqueDankImg from '../assets/images/boutique_dank.jpg';
 import boutiqueDarkasseImg from '../assets/images/boutique_darkasse.jpg';
 import boutiqueGingembreImg from '../assets/images/boutique_gingembre.jpg';
 import boutiqueNdiirImg from '../assets/images/boutique_ndiir.jpg';
+import boutiqueOrangeImg from '../assets/images/boutique_orange.jpg';
+import boutiqueSidemeMaliImg from '../assets/images/boutique_sideme_mali.jpg';
+import boutiqueSoumpouImg from '../assets/images/boutique_soumpou.jpg';
 import catCueillettesImg from '../assets/images/cat_cueillettes_sauvages_1796821963644.jpg';
 import catFruitsFraisImg from '../assets/images/cat_fruits_frais_1796821963766.jpg';
 import coffretAmandeTerroirImg from '../assets/images/coffret_amande_terroir_1797799481542.jpg';
@@ -615,6 +618,108 @@ export const PRODUCTS: Product[] = [
         label: 'Lot Famille 2,5 kg',
         weightLabel: '2,5 kg · Format Famille & Export',
         swatchHex: '#8E4312',
+        priceDeltaXof: 2500,
+      },
+    ],
+  },
+  {
+    id: 'orange-senegal',
+    slug: 'orange-senegal',
+    name: 'Orange fraîche',
+    wolofName: 'Soraas bu neex',
+    category: 'Fruits frais',
+    origin: 'Niayes · Casamance',
+    seasonText: 'Juteuse & sucrée',
+    priceXof: 1500,
+    statusText: 'Juteuse & sucrée',
+    shortDescription: 'Le kg · env. 5 à 6 fruits · Parfaite à presser',
+    story:
+      'Cueillies bien mûres dans les vergers des Niayes et de Casamance, nos oranges séduisent par leur jus abondant, sucré et parfumé, idéales au petit-déjeuner ou en jus frais maison.',
+    harvestWindow: 'Toute l’année',
+    packingDetails: 'Filet aéré 1 kg ou lot famille 3 kg trié à la main',
+    imageSrc: boutiqueOrangeImg,
+    imageAlt:
+      'Oranges fraîches dorées avec feuilles vertes et une orange coupée en deux bien juteuse',
+    variants: [
+      {
+        id: 'orange-1kg',
+        label: 'Le kg',
+        weightLabel: '1 kg · env. 5 à 6 fruits',
+        swatchHex: '#F48C14',
+      },
+      {
+        id: 'orange-3kg',
+        label: 'Lot Famille 3 kg',
+        weightLabel: '3 kg · Spécial jus frais',
+        swatchHex: '#D96B08',
+        priceDeltaXof: 2500,
+      },
+    ],
+  },
+  {
+    id: 'sideme-mali-senegal',
+    slug: 'sideme-mali-senegal',
+    name: 'Sidème Mali',
+    wolofName: 'Sidém bu Mali',
+    category: 'Cueillettes sauvages',
+    origin: 'Mali · Marché Sandika',
+    seasonText: 'Douce & poudreuse',
+    priceXof: 1500,
+    statusText: 'Douce & poudreuse',
+    shortDescription: 'Sachet de 500g · Petites étoiles de sidème moulées',
+    story:
+      'Grand classique très recherché au marché Sandika, le Sidème Mali est préparé à partir de poudre de jujube finement tamisée et moulée en jolies petites étoiles fondantes et sucrées-acidulées.',
+    harvestWindow: 'Disponible toute l’année',
+    packingDetails: 'Sachet alimentaire scellé 500 g ou format famille 1,5 kg',
+    imageSrc: boutiqueSidemeMaliImg,
+    imageAlt:
+      'Sidème Mali traditionnel moulé en petites étoiles beiges dorées fondantes',
+    variants: [
+      {
+        id: 'sideme-mali-500g',
+        label: 'Sachet de 500 g',
+        weightLabel: 'Sachet de 500g',
+        swatchHex: '#D2A66D',
+      },
+      {
+        id: 'sideme-mali-1-5kg',
+        label: 'Lot Famille 1,5 kg',
+        weightLabel: '1,5 kg · Format Famille & Export',
+        swatchHex: '#A6783F',
+        priceDeltaXof: 2500,
+      },
+    ],
+  },
+  {
+    id: 'soumpou-senegal',
+    slug: 'soumpou-senegal',
+    name: 'Soumpou (Sump)',
+    wolofName: 'Sump bu neex',
+    category: 'Cueillettes sauvages',
+    origin: 'Ferlo · Louga',
+    seasonText: 'Trésor du terroir',
+    priceXof: 1500,
+    statusText: 'Trésor du terroir',
+    shortDescription: 'Sachet de 500g · Dattes du désert au goût caramélisé',
+    story:
+      'Fruit sauvage emblématique du Ferlo et de la région de Louga, le Soumpou (Sump) est apprécié pour sa pulpe brune naturellement sucrée au goût légèrement caramélisé.',
+    harvestWindow: 'Décembre — Mai',
+    packingDetails: 'Sachet alimentaire scellé 500 g ou format famille 1,5 kg',
+    imageSrc: boutiqueSoumpouImg,
+    imageAlt:
+      'Fruits secs de Soumpou (sump) dorés et ambrés récoltés au Sénégal',
+    variants: [
+      {
+        id: 'soumpou-500g',
+        label: 'Sachet de 500 g',
+        weightLabel: 'Sachet de 500g',
+        swatchHex: '#C59A5B',
+      },
+      {
+        id: 'soumpou-1-5kg',
+        label: 'Lot Famille 1,5 kg',
+        weightLabel: '1,5 kg · Format Famille & Export',
+        swatchHex: '#8E6734',
         priceDeltaXof: 2500,
       },
     ],
@@ -1397,6 +1502,9 @@ export const SHOP_BOUTIQUE_IDS: string[] = [
   'ndiir-senegal',
   'darkasse-cajou-senegal',
   'cerise-senegal',
+  'orange-senegal',
+  'sideme-mali-senegal',
+  'soumpou-senegal',
 ];
 
 export const HOME_SHOWCASE_COFFRET_IDS: string[] = [

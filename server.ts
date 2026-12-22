@@ -70,6 +70,9 @@ Produits (id | nom | FCFA / EUR) :
 - ditakh-frais-cayor | Ditakh du Cayor 1kg (3kg: 5500) | 2000 / 3,05€
 - solom-senegal | Solom 1,2kg (2,5kg: 4000) | 1500 / 2,29€
 - sideme-senegal | Sidème 500g (2,5kg: 3500) | 1000 / 1,52€
+- orange-senegal | Orange fraîche 1kg (3kg: 4000) | 1500 / 2,29€
+- sideme-mali-senegal | Sidème Mali 500g (1,5kg: 4000) | 1500 / 2,29€
+- soumpou-senegal | Soumpou (Sump) 500g (1,5kg: 4000) | 1500 / 2,29€
 - papaye-locale-niayes | Papaye locale 1,5kg | 2000 / 3,05€
 - goyave-rose-niayes | Goyave rose 1kg | 2000 / 3,05€
 - ananas-victoria-casamance | Toll (fruit sauvage) 1,2kg | 1500 / 2,30€
@@ -615,6 +618,30 @@ const AUTHORITATIVE_CATALOG_PRICES: Record<
     variants: {
       'sachet-1kg-sideme': { label: 'Sachet de 500 g', deltaXof: 0 },
       'lot-2-5kg-sideme': { label: 'Lot Famille 2,5 kg', deltaXof: 2500 },
+    },
+  },
+  'orange-senegal': {
+    name: 'Orange fraîche',
+    baseXof: 1500,
+    variants: {
+      'orange-1kg': { label: 'Le kg', deltaXof: 0 },
+      'orange-3kg': { label: 'Lot Famille 3 kg', deltaXof: 2500 },
+    },
+  },
+  'sideme-mali-senegal': {
+    name: 'Sidème Mali',
+    baseXof: 1500,
+    variants: {
+      'sideme-mali-500g': { label: 'Sachet de 500 g', deltaXof: 0 },
+      'sideme-mali-1-5kg': { label: 'Lot Famille 1,5 kg', deltaXof: 2500 },
+    },
+  },
+  'soumpou-senegal': {
+    name: 'Soumpou (Sump)',
+    baseXof: 1500,
+    variants: {
+      'soumpou-500g': { label: 'Sachet de 500 g', deltaXof: 0 },
+      'soumpou-1-5kg': { label: 'Lot Famille 1,5 kg', deltaXof: 2500 },
     },
   },
   'papaye-locale-niayes': {
