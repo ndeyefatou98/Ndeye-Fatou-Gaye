@@ -15,12 +15,13 @@ import coffretCocoTrioImg from '../assets/images/coffret_coco_trio_1797799481038
 import coffretCroquantFruitsImg from '../assets/images/coffret_croquant_fruits_1797799868127.jpg';
 import coffretDakharSidemNoixImg from '../assets/images/coffret_dakhar_sidem_noix_1797800158938.jpg';
 import coffretGateauCocoImg from '../assets/images/coffret_gateau_coco_1797799481098.jpg';
-import coffretGourmandNoixImg from '../assets/images/coffret_gourmand_noix_1797600108412.jpg';
+import coffretGourmandNoixImg from '../assets/images/coffret_hex_bois_sandika_v2_1797941572057.jpg';
 import coffretPauseAtayaCocoImg from '../assets/images/coffret_pause_ataya_coco_1797800158003.jpg';
-import coffretPrestigeCajouFruitsImg from '../assets/images/coffret_prestige_cajou_fruits_1797800158084.jpg';
+import coffretPrestigeCajouFruitsImg from '../assets/images/coffret_vert_or_sandika_v2_1797941575129.jpg';
 import coffretPrestigeDouceursImg from '../assets/images/coffret_prestige_douceurs_1797799868087.jpg';
+import coffretSandikaPlateauImg from '../assets/images/coffret_plateau_sandika_v2_1797941570487.jpg';
 import coffretSaveursNoixImg from '../assets/images/coffret_saveurs_noix_1797799866266.jpg';
-import coffretTerroirNdirImg from '../assets/images/coffret_terroir_ndir_1797600106862.jpg';
+import coffretTerroirNdirImg from '../assets/images/coffret_kraft_ruban_sandika_v2_1797941573984.jpg';
 import fruitPanierTerangaImg from '../assets/images/fruit_panier_teranga_1796738199556.jpg';
 import heroSandikaHarvestImg from '../assets/images/hero_sandika_harvest_1796738198439.jpg';
 import maddCasamanceCleanImg from '../assets/images/madd_casamance_clean_1797846836145.jpg';
@@ -315,30 +316,30 @@ export const PRODUCTS: Product[] = [
   {
     id: 'ananas-victoria-casamance',
     slug: 'ananas-victoria-casamance',
-    name: 'Ananas Victoria parfumé',
-    wolofName: 'Ananaas bu neex',
-    category: 'Fruits frais',
-    origin: 'Casamance · Guinée-Bissau',
+    name: 'Toll (fruit sauvage)',
+    wolofName: 'Toll bu neex',
+    category: 'Cueillettes sauvages',
+    origin: 'Casamance · Saloum',
     seasonText: 'Pleine saison',
     priceXof: 1500,
     statusText: 'Pleine saison',
-    shortDescription: 'La pièce · env. 1,2kg · Cœur tendre et sucré',
+    shortDescription: 'Le lot · env. 1,2kg · Fruits jaunes parfumés',
     story:
-      'Petit ananas doré ultra-parfumé dont même le cœur se croque. Trié chaque matin au stand N° 18 du marché Sandika pour sa robe ambrée et son jus sucré.',
-    harvestWindow: 'Toute l’année',
-    packingDetails: 'Protection kraft individuelle ou lot de 3',
+      'Fruit sauvage emblématique du Sénégal, le toll séduit par sa chair acidulée et rafraîchissante. Trié chaque matin au stand N° 18 du marché Sandika pour ses fruits bien mûrs et parfumés.',
+    harvestWindow: 'Selon arrivages de saison',
+    packingDetails: 'Sachet aéré 1,2 kg ou lot de 3 sachets',
     imageSrc: boutiqueAnanasImg,
-    imageAlt: 'Ananas Victoria doré entier et tranché sur pierre naturelle',
+    imageAlt: 'Fruits de toll frais jaunes-orangés du Sénégal avec leurs tiges naturelles',
     variants: [
       {
         id: 'piece-1-2kg',
-        label: 'La pièce',
+        label: 'Le lot',
         weightLabel: 'env. 1,2 kg',
         swatchHex: '#F4A918',
       },
       {
         id: 'lot-3-ananas',
-        label: 'Lot 3 pièces',
+        label: 'Lot 3 sachets',
         weightLabel: 'env. 3,6 kg',
         swatchHex: '#E64815',
         priceDeltaXof: 2500,
@@ -755,20 +756,20 @@ export const PRODUCTS: Product[] = [
   {
     id: 'coffret-terroir-ndir',
     slug: 'coffret-terroir-ndir',
-    name: 'Coffret Terroir',
+    name: 'Coffret Ruban Rouge Sandika',
     wolofName: 'Kofre u Terroir',
     category: 'Édition Export',
-    origin: 'Louga · Casamance · Dakar',
+    origin: 'Marché Sandika · Pikine · Casamance',
     seasonText: 'Sélection artisanale',
     priceXof: 8500,
     statusText: 'Édition Coffret',
-    shortDescription: 'Ndir, Soumpou et Dégué. Le plein de fraîcheur au quotidien.',
+    shortDescription: 'Bouye carré, coco gingembre, coco lait, sidème Mali, solom, cajou, gâteau guerté & guerté soukeur',
     story:
-      'Coffret compartimenté présentant les saveurs sèches authentiques du Sénégal : ndir, soumpou, perles de dégué, bouye en dés et arachides grillées. Conservation longue durée et voyage facile.',
+      'Coffret kraft à fenêtre noué à la ficelle avec boîte cadeau ruban rouge siglée SANDIKA délices, garni de vrais trésors du marché Sandika : bouye carré, coco gingembre, coco lait, solom, sidème, noix de cajou, sidème Mali, gâteau guerté et guerté soukeur.',
     harvestWindow: 'Disponible toute l’année',
-    packingDetails: '3 kg environ · 2 à 3 personnes',
+    packingDetails: 'Coffret fenêtre + boîte cadeau ruban rouge SANDIKA délices',
     imageSrc: coffretTerroirNdirImg,
-    imageAlt: 'Coffret kraft compartimenté de saveurs sénégalaises ndir, soumpou, dégué, bouye et arachides',
+    imageAlt: 'Coffret kraft fenêtre garni de bouye carré, coco gingembre, coco lait, sidème Mali, solom, noix de cajou, gâteau guerté et guerté soukeur avec boîte ruban rouge siglée SANDIKA délices',
     variants: [
       {
         id: 'coffret-3kg',
@@ -781,20 +782,20 @@ export const PRODUCTS: Product[] = [
   {
     id: 'coffret-gourmand-noix',
     slug: 'coffret-gourmand-noix',
-    name: 'Coffret Gourmand',
+    name: 'Coffret Royal Bois & Miel',
     wolofName: 'Kofre u Njàgg',
     category: 'Édition Export',
-    origin: 'Dakar · Casamance',
+    origin: 'Marché Sandika · Pikine · Casamance',
     seasonText: 'Grand Coffret Cadeau',
     priceXof: 18000,
     statusText: 'Édition Prestige',
-    shortDescription: 'Mangues, noix, gâteau coco et gâteau guerté. Encore plus de plaisir à partager.',
+    shortDescription: 'Bouye carré, guerté soukeur, sidème Mali, cajou, coco lait, gâteau guerté, solom, sidème & 2 miels purs',
     story:
-      'Notre grand coffret gourmand idéal à offrir à Dakar ou à expédier : lamelles de mangues séchées, noix de cajou grillées, gâteau coco, gâteau guerté caramélisé et bocaux artisanaux.',
+      'Notre grand coffret hexagonal en bois noble siglé SANDIKA délices réunit les classiques du marché Sandika : guerté soukeur, sidème Mali, noix de cajou, coco lait, gâteau guerté, bouye carré, solom et sidème, accompagnés de deux pots de miel pur.',
     harvestWindow: 'Disponible toute l’année',
-    packingDetails: '8 kg environ · 6 à 8 personnes',
+    packingDetails: 'Coffret bois hexagonal vitré avec carte SANDIKA délices',
     imageSrc: coffretGourmandNoixImg,
-    imageAlt: 'Grand coffret cadeau garni de mangues séchées, noix de cajou, gâteau coco et gâteau guerté',
+    imageAlt: 'Coffret hexagonal en bois siglé SANDIKA délices garni de guerté soukeur, sidème Mali, cajou, coco lait, gâteau guerté, bouye carré, solom, sidème et deux pots de miel pur',
     variants: [
       {
         id: 'coffret-8kg',
@@ -859,26 +860,26 @@ export const PRODUCTS: Product[] = [
   {
     id: 'baobab-pain-singe',
     slug: 'baobab-pain-singe',
-    name: 'Baobab (pain de singe)',
-    wolofName: 'Guy · Bouye entier',
-    category: 'Cueillettes sauvages',
-    origin: 'Louga · Thiès',
-    seasonText: 'Récolte du terroir',
+    name: 'Melon (Pastèque)',
+    wolofName: 'Xàal · Melon d’eau',
+    category: 'Fruits frais',
+    origin: 'Niayes · Dakar',
+    seasonText: 'Frais du jour',
     priceXof: 2000,
-    statusText: 'Terroir',
-    shortDescription: '1 kg · Gousses entières naturelles de baobab',
+    statusText: 'Frais du jour',
+    shortDescription: 'La pièce · Chair rouge juteuse et sucrée',
     story:
-      'Pains de singe entiers récoltés à pleine maturité, riches en fibres et vitamine C pour préparer vos jus de bouye authentiques.',
-    harvestWindow: 'Décembre — Juin',
-    packingDetails: '1 kg (2 à 3 gousses)',
+      'Pastèque fraîchement récoltée dans les Niayes, à la chair rouge croquante, gorgée d’eau et très sucrée. Idéale bien fraîche pour toute la famille ou en jus maison.',
+    harvestWindow: 'Toute l’année',
+    packingDetails: '1 belle pièce entière (ou tranchée à la demande)',
     imageSrc: boutiqueBaobabImg,
-    imageAlt: 'Gousses de baobab pain de singe entières et ouvertes montrant les graines blanches',
+    imageAlt: 'Melons d’eau pastèques verts striés entiers et tranchés révélant leur chair rouge juteuse',
     variants: [
       {
         id: 'baobab-1kg',
-        label: '1 kg',
-        weightLabel: '1 kg',
-        swatchHex: '#8E6D49',
+        label: 'La pièce',
+        weightLabel: '1 belle pièce',
+        swatchHex: '#D9382E',
       },
     ],
   },
@@ -1091,22 +1092,49 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
+    id: 'coffret-plateau-sandika',
+    slug: 'coffret-plateau-sandika',
+    name: 'Plateau Signature SANDIKA délices',
+    wolofName: 'Pulaatoo Sandika',
+    category: 'Édition Export',
+    origin: 'Dakar · Casamance · Mali',
+    seasonText: 'Édition Signature',
+    priceXof: 6500,
+    statusText: '7 spécialités',
+    shortDescription: 'Cajou, sidème, sidème Mali, solom, arachide, gâteau coco & gâteau guerté',
+    story:
+      'Notre plateau rond siglé SANDIKA délices noué d’un ruban doré réunit 7 spécialités du marché Sandika : noix de cajou grillées, sidème, sidème Mali en étoile, solom, arachides croquantes, gâteau coco doré et gâteau guerté caramélisé.',
+    harvestWindow: 'Disponible toute l’année',
+    packingDetails: 'Plateau rond compartimenté avec ruban doré et logo SANDIKA délices',
+    imageSrc: coffretSandikaPlateauImg,
+    imageAlt:
+      'Plateau rond compartimenté siglé SANDIKA délices avec ruban doré, noix de cajou, sidème, sidème Mali, solom, arachides, gâteau coco et gâteau guerté',
+    variants: [
+      {
+        id: 'plateau-signature-7',
+        label: 'Plateau Signature',
+        weightLabel: '7 spécialités prêtes à offrir',
+        swatchHex: '#D19A36',
+      },
+    ],
+  },
+  {
     id: 'coffret-prestige-cajou-fruits',
     slug: 'coffret-prestige-cajou-fruits',
-    name: 'Coffret Prestige Cajou & Fruits',
+    name: 'Coffret Prestige Émeraude & Or',
     wolofName: 'Kofre u Darkassé ak Meññeef',
     category: 'Édition Export',
-    origin: 'Casamance · Dakar',
+    origin: 'Marché Sandika · Pikine · Dakar',
     seasonText: 'Édition Cadeau',
     priceXof: 5500,
     statusText: 'Édition Cadeau',
-    shortDescription: 'Cajou au miel, amandes, ananas séché, roses de mangue, gingembre & dakhar',
+    shortDescription: 'Guerté soukeur, bouye & bissap, sidème & cajou, coco gingembre, sidème Mali, bouye carré & gâteau guerté',
     story:
-      'Notre coffret cadeau d’exception noué à la ficelle naturelle : noix de cajou caramélisées au miel, amandes entières grillées, rondelles d’ananas confit, roses de mangue séchée, gingembre confit et bouchées de tamarin sucré.',
+      'Notre coffret d’exception vert émeraude et or siglé SANDIKA délices réunit les incontournables du marché Sandika : bocal de guerté soukeur, boîte bouye & bissap, bocal sidème & cajou, sachet coco gingembre, sidème Mali, bouye carré et gâteau guerté.',
     harvestWindow: 'Disponible toute l’année',
-    packingDetails: 'Coffret kraft compartimenté noué à la ficelle',
+    packingDetails: 'Coffret anse arquée vert émeraude & or avec ruban satin',
     imageSrc: coffretPrestigeCajouFruitsImg,
-    imageAlt: 'Coffret kraft cadeau noué à la ficelle garni de noix de cajou au miel, amandes grillées, ananas séché, roses de mangue, gingembre confit et bouchées de dakhar caramélisé',
+    imageAlt: 'Coffret luxe vert émeraude et or siglé SANDIKA délices garni de guerté soukeur, bouye et bissap, sidème et cajou, coco gingembre, sidème Mali, bouye carré et gâteau guerté',
     variants: [
       {
         id: 'prestige-cajou-cadeau',
@@ -1281,10 +1309,10 @@ export const SHOP_BOUTIQUE_IDS: string[] = [
 ];
 
 export const HOME_SHOWCASE_COFFRET_IDS: string[] = [
+  'coffret-plateau-sandika',
   'coffret-prestige-cajou-fruits',
-  'bouye-pulpe-senegal',
-  'coffret-pause-ataya-coco',
-  'coffret-dakhar-sidem-noix',
+  'coffret-gourmand-noix',
+  'coffret-terroir-ndir',
 ];
 
 export const HOME_SHOWCASE_PANIER_IDS: string[] = [
@@ -1359,7 +1387,7 @@ export const FRUIT_CATEGORIES_SHOWCASE: CategoryShowcaseItem[] = [
     title: 'Coffrets',
     wolofTag: 'Kofre yu neex',
     subtitle: 'Coffrets prêts à déguster : noix, gâteau coco, gâteau guerté, sidèm, bouye & mangues.',
-    badgeText: '12 coffrets · Prêts à manger',
+    badgeText: '13 coffrets · Prêts à manger',
     imageSrc: coffretPrestigeDouceursImg,
     imageAlt:
       'Coffret kraft compartimenté prêt à déguster rempli de cubes de bouye, noix de cajou, sidèm, mangues séchées, gâteau guerté et gâteaux coco',
@@ -1429,7 +1457,7 @@ export const FRUIT_COMPOSER_CARDS: FruitComposerCardItem[] = [
   {
     id: 'card-ananas',
     productId: 'ananas-victoria-casamance',
-    shortTitle: 'Ananas Victoria',
+    shortTitle: 'Toll',
     subtitlePrefix: '2 formats',
   },
   {

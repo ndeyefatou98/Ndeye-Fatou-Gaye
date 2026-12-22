@@ -259,7 +259,7 @@ export function HomeMarketSection({
                     onClick={onOpenCoffrets}
                     className="group inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#D4DFC6] bg-white px-4 text-[13px] font-semibold text-[#163414] whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5 hover:border-[#163414]"
                   >
-                    <span>Voir les 12 coffrets</span>
+                    <span>Voir les 13 coffrets</span>
                     <ArrowRight
                       className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
                       aria-hidden="true"

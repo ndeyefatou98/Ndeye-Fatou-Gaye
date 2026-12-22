@@ -31,7 +31,7 @@ export const CONSEIL_CATEGORIES: Array<'Tout' | ConseilCategory> = [
 export const CONSEIL_GUIDES: ConseilGuide[] = [
   {
     id: 'conseil-baobab-bouye',
-    productId: 'baobab-pain-singe',
+    productId: 'bouye-pulpe-senegal',
     category: 'Énergie & Immunité',
     title: 'Baobab (Bouye) : l’or blanc pour l’énergie quotidienne',
     wolofLabel: 'Buy · Guy',

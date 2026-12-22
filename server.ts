@@ -72,13 +72,13 @@ Produits (id | nom | FCFA / EUR) :
 - sideme-senegal | Sidème 500g (2,5kg: 3500) | 1000 / 1,52€
 - papaye-locale-niayes | Papaye locale 1,5kg | 2000 / 3,05€
 - goyave-rose-niayes | Goyave rose 1kg | 2000 / 3,05€
-- ananas-victoria-casamance | Ananas Victoria 1,2kg | 1500 / 2,30€
+- ananas-victoria-casamance | Toll (fruit sauvage) 1,2kg | 1500 / 2,30€
 - darkasse-cajou-senegal | Darkassé 1kg | 2000 / 3,05€
 - cerise-senegal | Cérise 1kg | 2000 / 3,05€
 - dank-senegal | Dank 500g | 500 / 0,76€
 - ndiir-senegal | Ndiir 500g | 1000 / 1,52€
 - coco-frais-sandika | Coco pièce | 1000 / 1,52€
-- baobab-pain-singe | Baobab entier 1kg | 2000 / 3,05€
+- baobab-pain-singe | Melon (Pastèque) la pièce | 2000 / 3,05€
 - bouye-pulpe-senegal | Coffret Douceurs du Terroir (prêt à manger) | 1500 / 2,29€
 - bissap-rouge-sandika | Coffret Bissap, Dattes & Gâteaux (prêt à manger) | 2000 / 3,05€
 - bissap-baobab-bouye | Coffret Saveurs & Noix (prêt à manger) | 2500 / 3,80€
@@ -98,13 +98,14 @@ Produits (id | nom | FCFA / EUR) :
 - panier-prestige-maman | Panier Prestige Spécial Yaay 12kg (livraison incluse) | 22000 / 33,55€
 - panier-saveurs-sauvages | Panier Saveurs Sauvages 4,5kg | 8500 / 12,95€
 - panier-jus-vitalite | Panier Jus & Vitalité 6kg | 11000 / 16,75€
-- coffret-terroir-ndir | Coffret Terroir 3kg (export) | 8500 / 12,96€
-- coffret-gourmand-noix | Coffret Gourmand 8kg (export) | 18000 / 27,44€
+- coffret-terroir-ndir | Coffret Ruban Rouge Sandika | 8500 / 12,96€
+- coffret-gourmand-noix | Coffret Royal Bois & Miel | 18000 / 27,44€
 - panier-royal-sandika | Panier Royal Teranga 10kg | 19500 / 29,73€
 - panier-gourmand-duos | Panier Duo Fruits & Coffret | 21500 / 32,78€
 - coffret-dakhar-sidem-noix | Coffret Dakhar, Sidèm & Noix (prêt à manger) | 3500 / 5,34€
 - coffret-pause-ataya-coco | Coffret Pause Ataya & Coco (prêt à manger) | 3000 / 4,57€
-- coffret-prestige-cajou-fruits | Coffret Prestige Cajou & Fruits (prêt à manger) | 5500 / 8,38€
+- coffret-prestige-cajou-fruits | Coffret Prestige Émeraude & Or | 5500 / 8,38€
+- coffret-plateau-sandika | Plateau Signature SANDIKA délices (7 spécialités) | 6500 / 9,91€
 Livraison : Retrait gratuit Stand N° 18 (Pikine). Express Dakar 2h : 1500 FCFA (offerte dès 20000 FCFA).
 Paiement : Wave, Orange Money, Carte (Visa/Mastercard), espèces. WhatsApp suivi : +221 77 450 82 10. Lun-Sam 10h-20h.
 Conseils bien-être (tradition culinaire, non médical) : Bouye/ditakh à froid pour préserver vitamine C ; bissap infusion courte ; mangue/papaye mûres hors frigo.`;
@@ -542,11 +543,11 @@ const AUTHORITATIVE_CATALOG_PRICES: Record<
     },
   },
   'ananas-victoria-casamance': {
-    name: 'Ananas Victoria parfumé',
+    name: 'Toll (fruit sauvage)',
     baseXof: 1500,
     variants: {
-      'piece-1-2kg': { label: 'La pièce', deltaXof: 0 },
-      'lot-3-ananas': { label: 'Lot 3 pièces', deltaXof: 2500 },
+      'piece-1-2kg': { label: 'Le lot', deltaXof: 0 },
+      'lot-3-ananas': { label: 'Lot 3 sachets', deltaXof: 2500 },
     },
   },
   'goyave-rose-niayes': {
@@ -650,14 +651,14 @@ const AUTHORITATIVE_CATALOG_PRICES: Record<
     },
   },
   'coffret-terroir-ndir': {
-    name: 'Coffret Terroir',
+    name: 'Coffret Ruban Rouge Sandika',
     baseXof: 8500,
     variants: {
       'coffret-3kg': { label: '3 kg environ · 2 à 3 personnes', deltaXof: 0 },
     },
   },
   'coffret-gourmand-noix': {
-    name: 'Coffret Gourmand',
+    name: 'Coffret Royal Bois & Miel',
     baseXof: 18000,
     variants: {
       'coffret-8kg': { label: '8 kg environ · 6 à 8 personnes', deltaXof: 0 },
@@ -678,10 +679,10 @@ const AUTHORITATIVE_CATALOG_PRICES: Record<
     },
   },
   'baobab-pain-singe': {
-    name: 'Baobab (pain de singe)',
+    name: 'Melon (Pastèque)',
     baseXof: 2000,
     variants: {
-      'baobab-1kg': { label: '1 kg', deltaXof: 0 },
+      'baobab-1kg': { label: 'La pièce', deltaXof: 0 },
     },
   },
   'amande-senegal': {
@@ -741,10 +742,17 @@ const AUTHORITATIVE_CATALOG_PRICES: Record<
     },
   },
   'coffret-prestige-cajou-fruits': {
-    name: 'Coffret Prestige Cajou & Fruits',
+    name: 'Coffret Prestige Émeraude & Or',
     baseXof: 5500,
     variants: {
       'prestige-cajou-cadeau': { label: '6 sélections prêtes à offrir', deltaXof: 0 },
+    },
+  },
+  'coffret-plateau-sandika': {
+    name: 'Plateau Signature SANDIKA délices',
+    baseXof: 6500,
+    variants: {
+      'plateau-signature-7': { label: '7 spécialités prêtes à offrir', deltaXof: 0 },
     },
   },
   'ndiir-senegal': {
@@ -851,6 +859,7 @@ const AUTHORITATIVE_CATALOG_PRICES: Record<
         'coffret-dakhar-sidem-noix',
         'coffret-pause-ataya-coco',
         'coffret-prestige-cajou-fruits',
+        'coffret-plateau-sandika',
       ]);
       const maturitySuffix =
         !COFFRET_IDS.has(rawItem.productId) &&
