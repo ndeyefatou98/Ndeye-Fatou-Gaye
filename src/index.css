@@ -67,7 +67,99 @@
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(-6px);
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes sandika-twinkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.88) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12) rotate(12deg);
+  }
+}
+
+@keyframes sandika-leaf-sway {
+  0%, 100% {
+    transform: translateY(0px) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(8deg);
+  }
+}
+
+@keyframes sandika-ken-burns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sandika-pan-left {
+  0% {
+    transform: scale(1.02) translate3d(1.5%, 0.5%, 0);
+  }
+  100% {
+    transform: scale(1.1) translate3d(-2%, -1%, 0);
+  }
+}
+
+@keyframes sandika-pan-right {
+  0% {
+    transform: scale(1.1) translate3d(-1.8%, -0.5%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(1.5%, 0.8%, 0);
+  }
+}
+
+@keyframes sandika-pan-up {
+  0% {
+    transform: scale(1.02) translate3d(0, 1.8%, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(-0.8%, -1.4%, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(0.6%, 0.4%, 0);
+  }
+}
+
+@keyframes sandika-bubble-talk {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1deg) scale(1);
+  }
+  35% {
+    transform: translateY(-4px) rotate(1.5deg) scale(1.04);
+  }
+  70% {
+    transform: translateY(1px) rotate(-0.8deg) scale(0.99);
+  }
+}
+
+@keyframes sandika-fruit-bob {
+  0%, 100% {
+    transform: translateY(0px) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(6deg);
+  }
+}
+
+@keyframes sandika-progress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
   }
 }
 
@@ -212,6 +304,47 @@
 
   .animate-sandika-glow {
     animation: sandika-glow 8s ease-in-out infinite;
+  }
+
+  .animate-sandika-float {
+    animation: sandika-float 4.8s ease-in-out infinite;
+  }
+
+  .animate-sandika-twinkle {
+    animation: sandika-twinkle 3.4s ease-in-out infinite;
+  }
+
+  .animate-sandika-leaf-sway {
+    animation: sandika-leaf-sway 5.2s ease-in-out infinite;
+  }
+
+  .animate-sandika-ken-burns {
+    animation: sandika-ken-burns 12s ease-in-out infinite;
+  }
+
+  .animate-sandika-pan-left {
+    animation: sandika-pan-left 5s ease-in-out infinite alternate;
+  }
+
+  .animate-sandika-pan-right {
+    animation: sandika-pan-right 5s ease-in-out infinite alternate;
+  }
+
+  .animate-sandika-pan-up {
+    animation: sandika-pan-up 5.2s ease-in-out infinite alternate;
+  }
+
+  .animate-sandika-bubble-talk {
+    animation: sandika-bubble-talk 2.8s ease-in-out infinite;
+  }
+
+  .animate-sandika-fruit-bob {
+    animation: sandika-fruit-bob 3.6s ease-in-out infinite;
+  }
+
+  .animate-sandika-progress {
+    transform-origin: left center;
+    animation: sandika-progress 4.2s linear forwards;
   }
 
   .animate-sandika-drawer {

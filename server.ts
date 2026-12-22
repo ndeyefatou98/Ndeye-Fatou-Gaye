@@ -106,6 +106,9 @@ Produits (id | nom | FCFA / EUR) :
 - coffret-pause-ataya-coco | Coffret Pause Ataya & Coco (prêt à manger) | 3000 / 4,57€
 - coffret-prestige-cajou-fruits | Coffret Prestige Émeraude & Or | 5500 / 8,38€
 - coffret-plateau-sandika | Plateau Signature SANDIKA délices (7 spécialités) | 6500 / 9,91€
+- coffret-trio-marbre-sandika | Coffret Trio Marbre & Sauge (3 boîtes) | 9500 / 14,48€
+- coffret-tour-noire-sandika | Coffret Tour Ébène 4 Étages | 12500 / 19,06€
+- coffret-kraft-duo-sandika | Coffret Ruban Satin Sandika (lot 4: 22000) | 6000 / 9,15€
 Livraison : Retrait gratuit Stand N° 18 (Pikine). Express Dakar 2h : 1500 FCFA (offerte dès 20000 FCFA).
 Paiement : Wave, Orange Money, Carte (Visa/Mastercard), espèces. WhatsApp suivi : +221 77 450 82 10. Lun-Sam 10h-20h.
 Conseils bien-être (tradition culinaire, non médical) : Bouye/ditakh à froid pour préserver vitamine C ; bissap infusion courte ; mangue/papaye mûres hors frigo.`;
@@ -755,6 +758,28 @@ const AUTHORITATIVE_CATALOG_PRICES: Record<
       'plateau-signature-7': { label: '7 spécialités prêtes à offrir', deltaXof: 0 },
     },
   },
+  'coffret-trio-marbre-sandika': {
+    name: 'Coffret Trio Marbre & Sauge',
+    baseXof: 9500,
+    variants: {
+      'trio-marbre-sauge': { label: '3 spécialités du marché Sandika', deltaXof: 0 },
+    },
+  },
+  'coffret-tour-noire-sandika': {
+    name: 'Coffret Tour Ébène 4 Étages',
+    baseXof: 12500,
+    variants: {
+      'tour-ebene-4': { label: '4 spécialités prêtes à offrir', deltaXof: 0 },
+    },
+  },
+  'coffret-kraft-duo-sandika': {
+    name: 'Coffret Ruban Satin Sandika',
+    baseXof: 6000,
+    variants: {
+      'ruban-satin-unite': { label: '5 spécialités prêtes à offrir', deltaXof: 0 },
+      'ruban-satin-lot-4': { label: 'Lot 4 coffrets', deltaXof: 16000 },
+    },
+  },
   'ndiir-senegal': {
     name: 'Ndiir',
     baseXof: 1000,
@@ -860,6 +885,9 @@ const AUTHORITATIVE_CATALOG_PRICES: Record<
         'coffret-pause-ataya-coco',
         'coffret-prestige-cajou-fruits',
         'coffret-plateau-sandika',
+        'coffret-trio-marbre-sandika',
+        'coffret-tour-noire-sandika',
+        'coffret-kraft-duo-sandika',
       ]);
       const maturitySuffix =
         !COFFRET_IDS.has(rawItem.productId) &&

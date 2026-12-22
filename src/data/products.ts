@@ -16,12 +16,15 @@ import coffretCroquantFruitsImg from '../assets/images/coffret_croquant_fruits_1
 import coffretDakharSidemNoixImg from '../assets/images/coffret_dakhar_sidem_noix_1797800158938.jpg';
 import coffretGateauCocoImg from '../assets/images/coffret_gateau_coco_1797799481098.jpg';
 import coffretGourmandNoixImg from '../assets/images/coffret_hex_bois_sandika_v2_1797941572057.jpg';
+import coffretKraftDuoSandikaImg from '../assets/images/coffret_kraft_duo_sandika_1797944048843.jpg';
 import coffretPauseAtayaCocoImg from '../assets/images/coffret_pause_ataya_coco_1797800158003.jpg';
 import coffretPrestigeCajouFruitsImg from '../assets/images/coffret_vert_or_sandika_v2_1797941575129.jpg';
 import coffretPrestigeDouceursImg from '../assets/images/coffret_prestige_douceurs_1797799868087.jpg';
 import coffretSandikaPlateauImg from '../assets/images/coffret_plateau_sandika_v2_1797941570487.jpg';
 import coffretSaveursNoixImg from '../assets/images/coffret_saveurs_noix_1797799866266.jpg';
 import coffretTerroirNdirImg from '../assets/images/coffret_kraft_ruban_sandika_v2_1797941573984.jpg';
+import coffretTourNoireSandikaImg from '../assets/images/coffret_tour_noire_sandika_1797944049454.jpg';
+import coffretTrioMarbreSandikaImg from '../assets/images/coffret_trio_marbre_sandika_1797944047757.jpg';
 import fruitPanierTerangaImg from '../assets/images/fruit_panier_teranga_1796738199556.jpg';
 import heroSandikaHarvestImg from '../assets/images/hero_sandika_harvest_1796738198439.jpg';
 import maddCasamanceCleanImg from '../assets/images/madd_casamance_clean_1797846836145.jpg';
@@ -1145,6 +1148,94 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
+    id: 'coffret-trio-marbre-sandika',
+    slug: 'coffret-trio-marbre-sandika',
+    name: 'Coffret Trio Marbre & Sauge',
+    wolofName: 'Kofre u 3 Bóot Marbre',
+    category: 'Édition Export',
+    origin: 'Marché Sandika · Pikine · Dakar',
+    seasonText: 'Édition Prestige',
+    priceXof: 9500,
+    statusText: '3 boîtes métal',
+    shortDescription: 'Guerté soukeur, sidème Mali en étoile & gâteau guerté caramélisé',
+    story:
+      'Trois boîtes rondes effet marbre blanc coiffées de couvercles vert sauge siglés SANDIKA délices sur coffret baobab & palmiers : guerté soukeur rosé, sidème Mali en étoile et gâteau guerté caramélisé.',
+    harvestWindow: 'Disponible toute l’année',
+    packingDetails: '3 boîtes métal réutilisables + socle cadeau illustré',
+    imageSrc: coffretTrioMarbreSandikaImg,
+    imageAlt:
+      'Trio de boîtes rondes marbre et vert sauge siglées SANDIKA délices garnies de guerté soukeur, sidème Mali et gâteau guerté',
+    variants: [
+      {
+        id: 'trio-marbre-sauge',
+        label: 'Trio 3 boîtes',
+        weightLabel: '3 spécialités du marché Sandika',
+        swatchHex: '#6B7E5C',
+      },
+    ],
+  },
+  {
+    id: 'coffret-tour-noire-sandika',
+    slug: 'coffret-tour-noire-sandika',
+    name: 'Coffret Tour Ébène 4 Étages',
+    wolofName: 'Kofre u 4 Etaaas Noir',
+    category: 'Édition Export',
+    origin: 'Marché Sandika · Pikine · Casamance',
+    seasonText: 'Édition Luxe',
+    priceXof: 12500,
+    statusText: '4 étages',
+    shortDescription: 'Solom velouté, noix de cajou grillées, sidème & bouye carré',
+    story:
+      'Un coffret tour noir ébène à 4 tiroirs pivotants siglé SANDIKA délices, pensé comme un cadeau d’exception : solom noir velouté, noix de cajou dorées, sidème croquant et cubes de bouye carré.',
+    harvestWindow: 'Disponible toute l’année',
+    packingDetails: 'Coffret tour 4 étages noir lin avec couvercle SANDIKA délices',
+    imageSrc: coffretTourNoireSandikaImg,
+    imageAlt:
+      'Coffret tour 4 étages noir lin siglé SANDIKA délices garni de solom, noix de cajou, sidème et bouye carré',
+    variants: [
+      {
+        id: 'tour-ebene-4',
+        label: 'Tour 4 étages',
+        weightLabel: '4 spécialités prêtes à offrir',
+        swatchHex: '#242424',
+      },
+    ],
+  },
+  {
+    id: 'coffret-kraft-duo-sandika',
+    slug: 'coffret-kraft-duo-sandika',
+    name: 'Coffret Ruban Satin Sandika',
+    wolofName: 'Kofre u Ruban Satin',
+    category: 'Édition Export',
+    origin: 'Marché Sandika · Pikine · Dakar',
+    seasonText: 'Cadeau & Entreprise',
+    priceXof: 6000,
+    statusText: 'Prêt à offrir',
+    shortDescription: 'Guerté soukeur, noix de cajou, sidème Mali, bouye carré & gâteau guerté',
+    story:
+      'Notre coffret kraft à fenêtre noué d’un double ruban satin chocolat et ivoire avec étiquette SANDIKA délices : idéal pour offrir à la famille, aux mariages, baptêmes ou cadeaux d’entreprise.',
+    harvestWindow: 'Disponible toute l’année',
+    packingDetails: 'Coffret kraft fenêtre ruban satin + étiquette SANDIKA délices',
+    imageSrc: coffretKraftDuoSandikaImg,
+    imageAlt:
+      'Coffrets kraft fenêtre à rubans satin chocolat et ivoire siglés SANDIKA délices garnis de guerté soukeur, cajou, sidème Mali, bouye carré et gâteau guerté',
+    variants: [
+      {
+        id: 'ruban-satin-unite',
+        label: 'Coffret à l’unité',
+        weightLabel: '5 spécialités prêtes à offrir',
+        swatchHex: '#6E472B',
+      },
+      {
+        id: 'ruban-satin-lot-4',
+        label: 'Lot 4 coffrets',
+        weightLabel: 'Idéal fêtes & événements',
+        swatchHex: '#D8C7AE',
+        priceDeltaXof: 16000,
+      },
+    ],
+  },
+  {
     id: 'ndiir-senegal',
     slug: 'ndiir-senegal',
     name: 'Ndiir',
@@ -1387,7 +1478,7 @@ export const FRUIT_CATEGORIES_SHOWCASE: CategoryShowcaseItem[] = [
     title: 'Coffrets',
     wolofTag: 'Kofre yu neex',
     subtitle: 'Coffrets prêts à déguster : noix, gâteau coco, gâteau guerté, sidèm, bouye & mangues.',
-    badgeText: '13 coffrets · Prêts à manger',
+    badgeText: '16 coffrets · Prêts à manger',
     imageSrc: coffretPrestigeDouceursImg,
     imageAlt:
       'Coffret kraft compartimenté prêt à déguster rempli de cubes de bouye, noix de cajou, sidèm, mangues séchées, gâteau guerté et gâteaux coco',
